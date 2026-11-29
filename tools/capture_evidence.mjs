@@ -13,21 +13,41 @@ const server = createServer((request, response) => {
   response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); response.end(prototype);
 });
 await new Promise(resolve => server.listen(8765, '127.0.0.1', resolve));
-const checks = [], screenshots = [], errors = [];
+const checks = [], screenshots = [], errors = [], warnings = [];
 await mkdir('evidence', { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1100 }, acceptDownloads: true });
 const page = await context.newPage();
 page.on('pageerror', e => errors.push(String(e)));
 function check(name, value) { assert.ok(value, name); checks.push(name); }
-async function capture(name, url, locator) {
-  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForTimeout(1800);
-  assert.ok(!/Access denied|Too many requests|Just a moment/i.test(await page.title()), `Blocked evidence page: ${url}`);
+async function captureApi(name, path, raw = false) {
+  const apiPage = await context.newPage();
+  // Official API access is used for CI-friendly metadata, not a fabricated GitHub UI.
+  await apiPage.setExtraHTTPHeaders({ Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+    Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' });
+  const url = 'https://api.github.com' + path;
+  const response = await apiPage.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  assert.ok(response?.ok(), `Read actual GitHub API evidence: ${path}`);
+  await apiPage.evaluate(() => { document.body.style.fontSize = '17px'; document.body.style.zoom = '1.1'; });
   const file = `evidence/${name}.png`;
-  if (locator) await page.locator(locator).screenshot({ path: file });
-  else await page.screenshot({ path: file });
-  screenshots.push({ file, url, title: await page.title(), captured_at: new Date().toISOString() });
+  await apiPage.screenshot({ path: file });
+  screenshots.push({ file, url, representation: raw ? 'Actual raw-file API response' : 'Actual GitHub REST API response, not the GitHub commits UI', captured_at: new Date().toISOString() });
+  await apiPage.close();
+}
+async function capture(name, url, locator, fallbackPath = null, raw = false) {
+  try {
+    const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.waitForTimeout(1800);
+    assert.ok(response?.ok() && !/Access denied|Too many requests|Just a moment/i.test(await page.title()), `Unavailable HTML evidence page: ${url}`);
+    const file = `evidence/${name}.png`;
+    if (locator) await page.locator(locator).screenshot({ path: file });
+    else await page.screenshot({ path: file });
+    screenshots.push({ file, url, title: await page.title(), captured_at: new Date().toISOString() });
+  } catch (e) {
+    if (!fallbackPath) throw e;
+    warnings.push(`HTML view unavailable for ${name}; used the official GitHub API response instead.`);
+    await captureApi(name, fallbackPath, raw);
+  }
 }
 
 try {
@@ -80,14 +100,14 @@ try {
   screenshots.push({ file: 'evidence/prototype-layout.png', url: demo, captured_at: new Date().toISOString() });
 
   // These captures show the actual public GitHub UI, without signing in or changing it.
-  await capture('github-repository', repo);
-  await capture('github-commits', `${repo}/commits/main/`);
-  await capture('github-sultan-commits', `${repo}/commits/main/?author=K1Sula`);
-  await capture('github-dostyk-commits', `${repo}/commits/main/?author=bissembayevd`);
-  await capture('github-zharas-commits', `${repo}/commits/main/?author=yozhorachill`);
-  await capture('github-aizhan-commits', `${repo}/commits/main/?author=tuleeva`);
-  await capture('github-nazerke-commits', `${repo}/commits/main/?author=dnbinaz`);
-  await capture('github-migration-pr', `${repo}/pull/1`);
+  await capture('github-repository', repo, null, '/repos/K1Sula/Qalqan');
+  await capture('github-commits', `${repo}/commits/main/`, null, '/repos/K1Sula/Qalqan/commits?per_page=3');
+  await captureApi('github-sultan-commits', '/repos/K1Sula/Qalqan/commits?author=K1Sula&per_page=1');
+  await captureApi('github-dostyk-commits', '/repos/K1Sula/Qalqan/commits?author=bissembayevd&per_page=1');
+  await captureApi('github-zharas-commits', '/repos/K1Sula/Qalqan/commits?author=yozhorachill&per_page=1');
+  await captureApi('github-aizhan-commits', '/repos/K1Sula/Qalqan/commits?author=tuleeva&per_page=1');
+  await captureApi('github-nazerke-commits', '/repos/K1Sula/Qalqan/commits?author=dnbinaz&per_page=1');
+  await capture('github-migration-pr', `${repo}/pull/1`, null, '/repos/K1Sula/Qalqan/pulls/1');
   const response = await fetch('https://api.github.com/repos/K1Sula/Qalqan/actions/runs?per_page=30', {
     headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
   });
@@ -95,16 +115,16 @@ try {
   const data = await response.json();
   const ci = data.workflow_runs.find(r => r.name === 'CI' && r.conclusion === 'success');
   assert.ok(ci, 'Successful CI run exists');
-  await capture('github-ci-tool', ci.html_url);
-  await capture('github-dependabot-config', `${repo}/blob/main/.github/dependabot.yml`);
-  await capture('github-mit-license', `${repo}/blob/main/LICENSE`);
+  await capture('github-ci-tool', ci.html_url, null, `/repos/K1Sula/Qalqan/actions/runs/${ci.id}`);
+  await capture('github-dependabot-config', `${repo}/blob/main/.github/dependabot.yml`, null, '/repos/K1Sula/Qalqan/contents/.github/dependabot.yml', true);
+  await capture('github-mit-license', `${repo}/blob/main/LICENSE`, null, '/repos/K1Sula/Qalqan/contents/LICENSE', true);
 } catch (e) {
   errors.push(String(e)); process.exitCode = 1;
 } finally {
   const result = { captured_at: new Date().toISOString(), tested_commit: process.env.GITHUB_SHA, environment: "Ephemeral GitHub Actions HTTP test server on runner loopback; not a public deployment",
-    browser: await browser.version(), checks, screenshots, errors,
+    browser: await browser.version(), checks, screenshots, errors, warnings,
     limits: 'Browser prototype tests and public UI captures; no real call/SMS, AI model, participant study, full WCAG or legal-compliance audit.' };
   await writeFile('evidence/results.json', JSON.stringify(result, null, 2));
-  console.log(JSON.stringify({ checks: checks.length, screenshots: screenshots.length, errors }, null, 2));
+  console.log(JSON.stringify({ checks: checks.length, screenshots: screenshots.length, errors, warnings }, null, 2));
   await browser.close(); await new Promise(resolve => server.close(resolve));
 }
