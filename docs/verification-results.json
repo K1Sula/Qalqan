@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-29",
+  "environment": "Node.js 24 / jsdom 26.1.0; DOM simulation, not a browser or visual test",
+  "checks": [
+    "Onboarding consents default off",
+    "No age suffix in prototype text",
+    "Prototype has no discipline label",
+    "Code-word fields have password autocomplete tokens",
+    "Demo setup reaches home",
+    "Qalqan storage namespace",
+    "Language switch kk",
+    "Language switch ru",
+    "Language switch en",
+    "Text size switch",
+    "Unknown-call plus bank scenario starts pause",
+    "Phrase checklist updates verdict",
+    "Incorrect code retains pause",
+    "Correct demo code returns home",
+    "Simulated SMS has an internal status button",
+    "Simulated status view opens",
+    "Known-contact scenario stays without a pause",
+    "JSON export has demo events and 24 taxonomy records",
+    "Export schema omits contact and code word",
+    "CSV export has expected schema",
+    "Reset cancels pending scenario and remains on onboarding",
+    "Reset deletes settings and events",
+    "Reset clears transient code input",
+    "No jsdom script errors"
+  ],
+  "originalPendingTimerBugReproduced": false,
+  "originalCodeResidueReproduced": true,
+  "errors": []
+}
