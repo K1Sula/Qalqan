@@ -9,14 +9,17 @@ Source: Project IOS homework DPG (1).pdf, six pages, supplied by the user. The P
 | 3 | Concept, market, value and prior learning | Analysis present; SIS 1–13 mapped; no separate 14–15 per team confirmation | [Concept](CONCEPT_ANALYSIS.md); [sourced alternatives/SWOT](MARKET_ANALYSIS.md); [SIS map](SIS_MAPPING.md) | SIS 1–15 p.1; requirement 1 p.2 |
 | 4 | Real repository and implementation; real authors | Source and genuine imported author history; no authors rewritten | [Source](../src/index.html); [commits](https://github.com/K1Sula/Qalqan/commits/main/); [provenance](PROVENANCE.md) | Requirement 2 p.2 |
 | 5 | GitHub workflow and collaboration | Original branches/merge history retained; original PR records stay in previous repository; new migration PR documents integration | [Migration](PROVENANCE.md); [new PRs](https://github.com/K1Sula/Qalqan/pulls?q=is%3Apr); original PRs linked in TEAM_ROLES | Requirement 6 p.3 |
-| 6 | Prototype, code or visual | Working browser demo; real phone/SMS/AI events not implemented | [Code](../src/index.html); [live demo](https://k1sula.github.io/Qalqan/src/); [UX choices](UX_REVIEW.md) | Requirement 3 p.2 |
+| 6 | Prototype, code or visual | Working browser demo; real phone/SMS/AI events not implemented | [Code](../src/index.html); planned live demo (not published); [UX choices](UX_REVIEW.md) | Requirement 3 p.2 |
 | 7 | README with eight specified parts | Description, problem/solution, SDG, use, contribute, license, docs and named roles | [README](../README.md) | Requirement 4 p.3 |
 | 8 | License, contributions, dependency checking; CoC recommended | MIT code; separate content/data terms; guides and weekly dependency configuration | [MIT](../LICENSE); [license scopes](../README.md#license-explanation); [contribute](../CONTRIBUTING.md); [CoC](../CODE_OF_CONDUCT.md); [Dependabot](../.github/dependabot.yml); [Actions](https://github.com/K1Sula/Qalqan/actions) | Requirement 5 p.3 |
 | 9 | Actual roles and AI disclosure | Public file contributions linked; current Codex assistance documented; earlier Claude-use statement needs team confirmation | [Roles](TEAM_ROLES.md); [AI disclosure](AI_DISCLOSURE.md) | Requirements 7–8 p.4 |
-| 10 | PDF/DOCX report, 3–20 pages including screenshots, design choices and learning links | Current report will contain actual screenshot evidence; unresolved SIS topics are explicitly disclosed | [Report](Qalqan_Project_Report.pdf); [screenshots](screenshots/); [verification](VERIFICATION.md) | Requirement 9 p.4; format p.6 |
+| 10 | PDF/DOCX report, 3–20 pages including screenshots, design choices and learning links | Prepared 8-page draft; required current screenshots still missing. SIS scope discrepancy is disclosed. | [Report](Qalqan_Project_Report.pdf); [screenshots](screenshots/); [verification](VERIFICATION.md) | Requirement 9 p.4; format p.6 |
 
 ## Team-only closing actions
 The team confirms no separate SIS 14–15; review the SIS 1–13 mapping and earlier AI-use wording, and review the report. Every student must upload the submission. No exact deadline is present in the PDF; use the real Teams deadline.
 
 ## Exact penalties from the official PDF
 Missing GitHub: 0. No README: −2. No commits/fake repo: −2. No roles: −0.5. No AI explanation when used: −0.5. Up to 24 hours late: −50%; more than 24 hours: 0. The PDF also states that after a zero, no later oral defence or resubmission is allowed. Do not invent a calendar deadline.
+
+## Publication status
+The project is prepared in setup/assignment-ready-project, PR #1. Main still contains its initial README/MIT until merge. Default-branch merge and public demo publication await owner approval/review. No default-branch or publication settings were changed. Source preparation and local validation are complete.

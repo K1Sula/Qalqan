@@ -1,5 +1,7 @@
-# Final screenshot evidence
+# Screenshot evidence still required
 
-Capture the revised prototype and real repository, then insert the images into the compact report with captions. No new browser screenshots were produced in this environment. Existing docs/figures images are historical and include the old name.
+The code and documents are prepared in PR #1. The default-branch merge and GitHub Pages publication require approval. No new screenshots are claimed.
 
-Required subjects: repository URL/source tree; commit authors; merged PR/branch history; successful repair CI; Dependabot after merge; current prototype home/pause/trusted-person/privacy screens; tools actually used. Hide secrets and personal information. Label prototype screens as demo states.
+After publication, the manual Browser evidence workflow can test the public demo and capture genuine GitHub/prototype/tool screens as downloadable artifacts. It does not submit or fabricate student work.
+
+Required report subjects: current repository and working URL; real commits from different authors; prototype screens; tools actually used (for example CI/browser checks). Show the source URL, capture date and what each image proves. Label all prototype scenarios as simulations.

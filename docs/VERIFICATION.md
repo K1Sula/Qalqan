@@ -5,3 +5,6 @@ The current code passes HTML validation (html-validate 11.21.1 / Node 24), the P
 Actual browser screenshots and current GitHub evidence are stored in docs/screenshots/ once captured. Product limits: no real phone/SMS/AI integration, no completed participant study, no full WCAG or legal-compliance review. User-reported satisfaction is not a measured usability result.
 
 Report evidence and outstanding requirements are listed in REQUIREMENTS.md. The team confirms no separate SIS 14–15; prior AI-use wording remains for team review. The official assignment contains nine numbered mandatory requirements plus team/submission rules; the ten-row evidence map separates team rules and groups roles/AI consistently with the user's checklist.
+
+## Current publication boundary
+Main has not been changed and Pages is not enabled. The prepared branch and PR #1 contain the project and imported real history. New public-browser captures and the Browser evidence workflow remain unrun pending publication approval. No screenshots, successful browser workflow or deployed demo are claimed.

@@ -32,7 +32,7 @@ The prototype has **no build step**. Open `src/index.html` in any modern browser
 
 ```bash
 git clone https://github.com/K1Sula/Qalqan.git
-cd Qalqan-60plus
+cd Qalqan
 # run the same checks as CI
 npm install            # installs html-validate (development only)
 npm run lint:html      # HTML validation

@@ -37,7 +37,7 @@ Open [src/index.html](src/index.html) directly in a modern browser. No installat
 5. Run **Trusted contact calls + banking app** to demonstrate the known-contact case.
 6. On screen 6, export demo JSON/CSV and use **Delete all my data**.
 
-Use screen buttons **1–6**, or the corresponding number keys outside input fields. The status URL with `.example` is deliberately fictional. [Live demo](https://k1sula.github.io/Qalqan/src/) is published through GitHub Pages when deployment is complete. You can also open the local HTML file. All phone/SMS/AI events remain simulated.
+Use screen buttons **1–6**, or the corresponding number keys outside input fields. The status URL with `.example` is deliberately fictional. GitHub Pages is not enabled yet: merging the migration and publishing the public demo await approval. Open `src/index.html` locally in the meantime. The intended demo URL is https://k1sula.github.io/Qalqan/src/. All phone/SMS/AI events remain simulated.
 
 ### Development checks
 
@@ -93,10 +93,10 @@ Details: [DPG assessment](docs/DPG_ASSESSMENT.md), [privacy](PRIVACY.md), [secur
 | `docs/TEAM_ROLES.md` | Verified contributions and proposed speaking order |
 | `docs/AI_DISCLOSURE.md` | Confirmed current assistance and prior disclosure requiring confirmation |
 | `SUBMISSION_CHECKLIST.md` | Ten requirements, evidence and remaining work |
-| `docs/Qalqan_Project_Report.pdf` | Current report, including screenshot evidence and any remaining gaps |
+| `docs/Qalqan_Project_Report.pdf` | Prepared report draft; final browser/GitHub screenshots still pending |
 | `docs/VERIFICATION.md` | Actual checks and their limits |
-| `docs/screenshots/` | Actual current repository, prototype and tool screenshots |
-| `docs/SIS_MAPPING.md` | Explicit application of SIS themes; 14–15 need confirmation |
+| `docs/screenshots/` | Required screenshot list; new captures await publication |
+| `docs/SIS_MAPPING.md` | Explicit application of SIS 1–13; no separate 14–15 per team |
 | `docs/MARKET_ANALYSIS.md` | Named alternatives, documented features, SWOT and positioning |
 | `docs/REQUIREMENTS.md` | Ten-point evidence map to the official assignment |
 
