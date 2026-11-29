@@ -10,7 +10,9 @@ Use the [ten-point evidence map](docs/REQUIREMENTS.md), based on the six-page of
 - [x] Actual roles and current AI assistance disclosed.
 - [x] SIS 1–13 mapped from supplied titles; the team confirmed no separate SIS 14–15 tasks.
 - [ ] Confirm the earlier Claude-use statement and review all report claims.
-- [ ] Inspect the current report, genuine screenshots and working links; keep final PDF/DOCX within 3–20 pages including images.
+- [x] Migration PR #1 merged; original team history retained.
+- [x] Current screenshot evidence captured and inserted; report is 13 pages including images.
+- [ ] Review the follow-up report/evidence PR and final document as a team.
 - [ ] Each student uploads personally before the actual Teams deadline.
 
 Open human tasks are not silently marked complete. The previous 34-page report is retained only in history and must not be submitted in place of the compact current report.

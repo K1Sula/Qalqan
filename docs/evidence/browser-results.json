@@ -1,0 +1,134 @@
+{
+  "captured_at": "2026-11-29T12:14:33.950Z",
+  "tested_commit": "e49b9b05602e26398e9bcc406321884ddc6fa3dd",
+  "environment": "Ephemeral GitHub Actions HTTP test server on runner loopback; not a public deployment",
+  "browser": "151.0.7922.34",
+  "checks": [
+    "Current neutral Qalqan prototype renders",
+    "Prototype has no discipline label",
+    "Consent defaults are off",
+    "Language kk",
+    "Language ru",
+    "Language en",
+    "Enlarged text state",
+    "Unknown-call plus bank scenario starts simulated pause",
+    "Phrase verdict updates",
+    "Wrong code leaves the pause active",
+    "Correct demo code exits pause",
+    "Simulated trusted-person status opens",
+    "Known-contact scenario does not start pause",
+    "JSON export downloads",
+    "CSV export downloads",
+    "Reset cancels pending scenario",
+    "Reset clears local settings and outcomes",
+    "No prototype JavaScript page errors"
+  ],
+  "screenshots": [
+    {
+      "file": "evidence/prototype-onboarding.png",
+      "url": "http://127.0.0.1:8765/src/?shot=ob1&lang=ru&fs=1",
+      "title": "Qalqan clickable prototype",
+      "captured_at": "2026-11-29T12:14:07.049Z"
+    },
+    {
+      "file": "evidence/prototype-home.png",
+      "url": "http://127.0.0.1:8765/src/?shot=home&lang=ru&fs=1",
+      "title": "Qalqan clickable prototype",
+      "captured_at": "2026-11-29T12:14:08.965Z"
+    },
+    {
+      "file": "evidence/prototype-pause.png",
+      "url": "http://127.0.0.1:8765/src/?shot=p2&lang=ru&fs=1",
+      "title": "Qalqan clickable prototype",
+      "captured_at": "2026-11-29T12:14:10.900Z"
+    },
+    {
+      "file": "evidence/prototype-trusted-person.png",
+      "url": "http://127.0.0.1:8765/src/?shot=r2&lang=ru&fs=1",
+      "title": "Qalqan clickable prototype",
+      "captured_at": "2026-11-29T12:14:12.813Z"
+    },
+    {
+      "file": "evidence/prototype-privacy.png",
+      "url": "http://127.0.0.1:8765/src/?shot=v1&lang=ru&fs=1",
+      "title": "Qalqan clickable prototype",
+      "captured_at": "2026-11-29T12:14:14.748Z"
+    },
+    {
+      "file": "evidence/prototype-layout.png",
+      "url": "http://127.0.0.1:8765/src/",
+      "captured_at": "2026-11-29T12:14:14.906Z"
+    },
+    {
+      "file": "evidence/github-repository.png",
+      "url": "https://github.com/K1Sula/Qalqan",
+      "title": "GitHub - K1Sula/Qalqan: Qalqan (қалқан) means “shield” in Kazakh. Qalqan is an open-source Digital Public Good concept that interrupts phone, messenger and SMS-code scams at the moment of persuasion, and lets a trusted relative help without seeing the older person’s messages, balances, call logs or location. · GitHub",
+      "captured_at": "2026-11-29T12:14:18.506Z"
+    },
+    {
+      "file": "evidence/github-commits.png",
+      "url": "https://api.github.com/repos/K1Sula/Qalqan/commits?per_page=3",
+      "representation": "Actual GitHub REST API response, not the GitHub commits UI",
+      "captured_at": "2026-11-29T12:14:20.836Z"
+    },
+    {
+      "file": "evidence/github-sultan-commits.png",
+      "url": "https://api.github.com/repos/K1Sula/Qalqan/commits?author=K1Sula&per_page=1",
+      "representation": "Actual GitHub REST API response, not the GitHub commits UI",
+      "captured_at": "2026-11-29T12:14:21.253Z"
+    },
+    {
+      "file": "evidence/github-dostyk-commits.png",
+      "url": "https://api.github.com/repos/K1Sula/Qalqan/commits?author=bissembayevd&per_page=1",
+      "representation": "Actual GitHub REST API response, not the GitHub commits UI",
+      "captured_at": "2026-11-29T12:14:21.628Z"
+    },
+    {
+      "file": "evidence/github-zharas-commits.png",
+      "url": "https://api.github.com/repos/K1Sula/Qalqan/commits?author=yozhorachill&per_page=1",
+      "representation": "Actual GitHub REST API response, not the GitHub commits UI",
+      "captured_at": "2026-11-29T12:14:22.034Z"
+    },
+    {
+      "file": "evidence/github-aizhan-commits.png",
+      "url": "https://api.github.com/repos/K1Sula/Qalqan/commits?author=tuleeva&per_page=1",
+      "representation": "Actual GitHub REST API response, not the GitHub commits UI",
+      "captured_at": "2026-11-29T12:14:22.410Z"
+    },
+    {
+      "file": "evidence/github-nazerke-commits.png",
+      "url": "https://api.github.com/repos/K1Sula/Qalqan/commits?author=dnbinaz&per_page=1",
+      "representation": "Actual GitHub REST API response, not the GitHub commits UI",
+      "captured_at": "2026-11-29T12:14:22.952Z"
+    },
+    {
+      "file": "evidence/github-migration-pr.png",
+      "url": "https://github.com/K1Sula/Qalqan/pull/1",
+      "title": "Set up Qalqan for the final assignment with preserved team history by K1Sula · Pull Request #1 · K1Sula/Qalqan",
+      "captured_at": "2026-11-29T12:14:26.166Z"
+    },
+    {
+      "file": "evidence/github-ci-tool.png",
+      "url": "https://github.com/K1Sula/Qalqan/actions/runs/46260529387",
+      "title": "Merge pull request #2 from K1Sula/dependabot/github_actions/actions/s… · K1Sula/Qalqan@b873546 · GitHub",
+      "captured_at": "2026-11-29T12:14:29.248Z"
+    },
+    {
+      "file": "evidence/github-dependabot-config.png",
+      "url": "https://github.com/K1Sula/Qalqan/blob/main/.github/dependabot.yml",
+      "title": "Qalqan/.github/dependabot.yml at main · K1Sula/Qalqan · GitHub",
+      "captured_at": "2026-11-29T12:14:31.624Z"
+    },
+    {
+      "file": "evidence/github-mit-license.png",
+      "url": "https://github.com/K1Sula/Qalqan/blob/main/LICENSE",
+      "title": "Qalqan/LICENSE at main · K1Sula/Qalqan · GitHub",
+      "captured_at": "2026-11-29T12:14:33.950Z"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "HTML view unavailable for github-commits; used the official GitHub API response instead."
+  ],
+  "limits": "Browser prototype tests and public UI captures; no real call/SMS, AI model, participant study, full WCAG or legal-compliance audit."
+}

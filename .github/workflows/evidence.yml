@@ -6,6 +6,7 @@ on:
 permissions:
   contents: read
   actions: read
+  pull-requests: read
 
 jobs:
   capture:
@@ -20,7 +21,7 @@ jobs:
         run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.62.1
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Verify the public prototype and capture real evidence
+      - name: Test the prototype and capture real evidence
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node tools/capture_evidence.mjs

@@ -1,0 +1,190 @@
+{
+  "dataset": "Qalqan demo threat statistics",
+  "schema_version": "1.0",
+  "generated_week": "2026-W48",
+  "license": "ODC-By-1.0",
+  "license_url": "https://opendatacommons.org/licenses/by/1-0/",
+  "attribution": "Qalqan contributors",
+  "privacy": "Demo export only. No direct identifiers. Weekly counts may still reveal behaviour; aggregation is not a guarantee of anonymity. No public pooling or suppression service is implemented.",
+  "pause_counts": [
+    {
+      "week": "2026-W48",
+      "trigger": "unknown_call+bank_app",
+      "outcome": "code_word_exit",
+      "ai_filter": "off",
+      "called_trusted_person": "no",
+      "count": 1
+    }
+  ],
+  "threat_taxonomy": [
+    {
+      "id": "QP-001",
+      "category": "fake_bank_security",
+      "channel": "phone_call",
+      "asks_for": "sms_code",
+      "red_flags": "authority|fear|act_now"
+    },
+    {
+      "id": "QP-002",
+      "category": "fake_bank_security",
+      "channel": "phone_call|messenger_call",
+      "asks_for": "card_details",
+      "red_flags": "authority|act_now"
+    },
+    {
+      "id": "QP-003",
+      "category": "fake_authority",
+      "channel": "phone_call",
+      "asks_for": "transfer",
+      "red_flags": "authority|secrecy|fear"
+    },
+    {
+      "id": "QP-004",
+      "category": "fake_authority",
+      "channel": "messenger_video",
+      "asks_for": "transfer",
+      "red_flags": "authority|fear|act_now"
+    },
+    {
+      "id": "QP-005",
+      "category": "safe_account",
+      "channel": "phone_call",
+      "asks_for": "transfer",
+      "red_flags": "transfer|act_now|authority"
+    },
+    {
+      "id": "QP-006",
+      "category": "safe_account",
+      "channel": "phone_call",
+      "asks_for": "cash_deposit",
+      "red_flags": "transfer|secrecy|act_now"
+    },
+    {
+      "id": "QP-007",
+      "category": "code_request",
+      "channel": "phone_call",
+      "asks_for": "sms_code",
+      "red_flags": "code|act_now"
+    },
+    {
+      "id": "QP-008",
+      "category": "code_request",
+      "channel": "phone_call",
+      "asks_for": "egov_code",
+      "red_flags": "code|authority|act_now"
+    },
+    {
+      "id": "QP-009",
+      "category": "relative_in_trouble",
+      "channel": "phone_call",
+      "asks_for": "transfer",
+      "red_flags": "fear|act_now|secrecy"
+    },
+    {
+      "id": "QP-010",
+      "category": "relative_in_trouble",
+      "channel": "phone_call",
+      "asks_for": "cash_courier",
+      "red_flags": "authority|fear|act_now"
+    },
+    {
+      "id": "QP-011",
+      "category": "deepfake_voice",
+      "channel": "messenger_voice",
+      "asks_for": "transfer",
+      "red_flags": "act_now|secrecy"
+    },
+    {
+      "id": "QP-012",
+      "category": "deepfake_voice",
+      "channel": "messenger_video",
+      "asks_for": "card_details",
+      "red_flags": "authority|reward"
+    },
+    {
+      "id": "QP-013",
+      "category": "loan_in_your_name",
+      "channel": "phone_call",
+      "asks_for": "new_loan|transfer",
+      "red_flags": "fear|act_now|authority"
+    },
+    {
+      "id": "QP-014",
+      "category": "loan_in_your_name",
+      "channel": "sms",
+      "asks_for": "call_back",
+      "red_flags": "fear"
+    },
+    {
+      "id": "QP-015",
+      "category": "remote_access",
+      "channel": "phone_call",
+      "asks_for": "install_app",
+      "red_flags": "install_app|authority"
+    },
+    {
+      "id": "QP-016",
+      "category": "remote_access",
+      "channel": "messenger_call",
+      "asks_for": "screen_share",
+      "red_flags": "install_app|act_now"
+    },
+    {
+      "id": "QP-017",
+      "category": "benefit_compensation",
+      "channel": "phone_call",
+      "asks_for": "fee",
+      "red_flags": "reward|authority"
+    },
+    {
+      "id": "QP-018",
+      "category": "benefit_compensation",
+      "channel": "sms",
+      "asks_for": "card_details",
+      "red_flags": "reward|act_now"
+    },
+    {
+      "id": "QP-019",
+      "category": "phishing_sms",
+      "channel": "sms",
+      "asks_for": "card_details|sms_code",
+      "red_flags": "reward|act_now"
+    },
+    {
+      "id": "QP-020",
+      "category": "phishing_sms",
+      "channel": "sms|messenger_message",
+      "asks_for": "card_details",
+      "red_flags": "fear|act_now"
+    },
+    {
+      "id": "QP-021",
+      "category": "utility_service",
+      "channel": "phone_call",
+      "asks_for": "sms_code",
+      "red_flags": "code|authority"
+    },
+    {
+      "id": "QP-022",
+      "category": "utility_service",
+      "channel": "phone_call",
+      "asks_for": "prepayment",
+      "red_flags": "authority|act_now|fear"
+    },
+    {
+      "id": "QP-023",
+      "category": "investment",
+      "channel": "messenger_message",
+      "asks_for": "deposit",
+      "red_flags": "reward|act_now"
+    },
+    {
+      "id": "QP-024",
+      "category": "investment",
+      "channel": "phone_call",
+      "asks_for": "deposit|install_app",
+      "red_flags": "reward|install_app"
+    }
+  ],
+  "taxonomy_version": "1.0.0"
+}
