@@ -6,7 +6,7 @@ Source: Project IOS homework DPG (1).pdf, six pages, supplied by the user. The P
 |---|---|---|---|---|
 | 1 | Team of 2–5; personal submission | Five named members; each still submits personally | [Team](TEAM_ROLES.md); [contributors](https://github.com/K1Sula/Qalqan/graphs/contributors) | Rules pp.1,5 |
 | 2 | Own simple project; DPG and SDG | Concept/prototype present; DPG self-assessment, not recognition | [Problem/solution](../README.md#problem-and-solution); [SDG](../README.md#sdg-alignment); [DPG](DPG_ASSESSMENT.md) | Core task p.1; requirement 1 p.2 |
-| 3 | Concept, market, value and prior learning | Analysis present; SIS 1–13 mapped, 14–15 pending confirmation | [Concept](CONCEPT_ANALYSIS.md); [sourced alternatives/SWOT](MARKET_ANALYSIS.md); [SIS map](SIS_MAPPING.md) | SIS 1–15 p.1; requirement 1 p.2 |
+| 3 | Concept, market, value and prior learning | Analysis present; SIS 1–13 mapped; no separate 14–15 per team confirmation | [Concept](CONCEPT_ANALYSIS.md); [sourced alternatives/SWOT](MARKET_ANALYSIS.md); [SIS map](SIS_MAPPING.md) | SIS 1–15 p.1; requirement 1 p.2 |
 | 4 | Real repository and implementation; real authors | Source and genuine imported author history; no authors rewritten | [Source](../src/index.html); [commits](https://github.com/K1Sula/Qalqan/commits/main/); [provenance](PROVENANCE.md) | Requirement 2 p.2 |
 | 5 | GitHub workflow and collaboration | Original branches/merge history retained; original PR records stay in previous repository; new migration PR documents integration | [Migration](PROVENANCE.md); [new PRs](https://github.com/K1Sula/Qalqan/pulls?q=is%3Apr); original PRs linked in TEAM_ROLES | Requirement 6 p.3 |
 | 6 | Prototype, code or visual | Working browser demo; real phone/SMS/AI events not implemented | [Code](../src/index.html); [live demo](https://k1sula.github.io/Qalqan/src/); [UX choices](UX_REVIEW.md) | Requirement 3 p.2 |
@@ -16,7 +16,7 @@ Source: Project IOS homework DPG (1).pdf, six pages, supplied by the user. The P
 | 10 | PDF/DOCX report, 3–20 pages including screenshots, design choices and learning links | Current report will contain actual screenshot evidence; unresolved SIS topics are explicitly disclosed | [Report](Qalqan_Project_Report.pdf); [screenshots](screenshots/); [verification](VERIFICATION.md) | Requirement 9 p.4; format p.6 |
 
 ## Team-only closing actions
-Confirm SIS 14–15 (or that no separate tasks existed), confirm earlier AI-use wording, and review the report. Every student must upload the submission. No exact deadline is present in the PDF; use the real Teams deadline.
+The team confirms no separate SIS 14–15; review the SIS 1–13 mapping and earlier AI-use wording, and review the report. Every student must upload the submission. No exact deadline is present in the PDF; use the real Teams deadline.
 
 ## Exact penalties from the official PDF
 Missing GitHub: 0. No README: −2. No commits/fake repo: −2. No roles: −0.5. No AI explanation when used: −0.5. Up to 24 hours late: −50%; more than 24 hours: 0. The PDF also states that after a zero, no later oral defence or resubmission is allowed. Do not invent a calendar deadline.

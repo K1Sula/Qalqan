@@ -8,7 +8,7 @@ Use the [ten-point evidence map](docs/REQUIREMENTS.md), based on the six-page of
 - [x] Working prototype source and genuine Git author history retained.
 - [x] Structured README, MIT code license, content/data terms, CONTRIBUTING, Code of Conduct, CI and Dependabot configuration.
 - [x] Actual roles and current AI assistance disclosed.
-- [ ] Confirm SIS 14–15 topics (SIS 1–13 mapped from supplied titles).
+- [x] SIS 1–13 mapped from supplied titles; the team confirmed no separate SIS 14–15 tasks.
 - [ ] Confirm the earlier Claude-use statement and review all report claims.
 - [ ] Inspect the current report, genuine screenshots and working links; keep final PDF/DOCX within 3–20 pages including images.
 - [ ] Each student uploads personally before the actual Teams deadline.

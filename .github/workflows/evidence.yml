@@ -1,0 +1,34 @@
+name: Browser evidence
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install browser test tool
+        run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.62.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Verify the public prototype and capture real evidence
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/capture_evidence.mjs
+      - name: Save screenshots and observed results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qalqan-browser-evidence
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30

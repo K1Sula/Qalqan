@@ -134,4 +134,4 @@ Presentation responsibilities are suggested in [TEAM_ROLES](docs/TEAM_ROLES.md).
 
 ## Applying prior learning
 
-The full assignment requires explicit use of SIS 1–15. [SIS_MAPPING](docs/SIS_MAPPING.md) links the supplied SIS 1–13 themes to project evidence. SIS 14–15 still require team confirmation; no course topics or research findings were invented.
+The full assignment requires explicit use of SIS 1–15. [SIS_MAPPING](docs/SIS_MAPPING.md) links the supplied SIS 1–13 themes to project evidence. The team confirms no separate SIS 14–15; the discrepancy with the PDF wording is noted, without invented topics or findings.
