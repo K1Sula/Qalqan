@@ -37,7 +37,7 @@ Open [src/index.html](src/index.html) directly in a modern browser. No installat
 5. Run **Trusted contact calls + banking app** to demonstrate the known-contact case.
 6. On screen 6, export demo JSON/CSV and use **Delete all my data**.
 
-Use screen buttons **1–6**, or the corresponding number keys outside input fields. The status URL with `.example` is deliberately fictional. GitHub Pages is not enabled yet: merging the migration and publishing the public demo await approval. Open `src/index.html` locally in the meantime. The intended demo URL is https://k1sula.github.io/Qalqan/src/. All phone/SMS/AI events remain simulated.
+Use screen buttons **1–6**, or the corresponding number keys outside input fields. The status URL with `.example` is deliberately fictional. Open `src/index.html` locally; no account or build is needed. Actual [browser evidence](https://github.com/K1Sula/Qalqan/actions/runs/46261115063) and [screenshots](docs/screenshots/) are available. The code prototype does not require a public hosting service. All phone/SMS/AI events remain simulated.
 
 ### Development checks
 
@@ -93,12 +93,13 @@ Details: [DPG assessment](docs/DPG_ASSESSMENT.md), [privacy](PRIVACY.md), [secur
 | `docs/TEAM_ROLES.md` | Verified contributions and proposed speaking order |
 | `docs/AI_DISCLOSURE.md` | Confirmed current assistance and prior disclosure requiring confirmation |
 | `SUBMISSION_CHECKLIST.md` | Ten requirements, evidence and remaining work |
-| `docs/Qalqan_Project_Report.pdf` | Prepared report draft; final browser/GitHub screenshots still pending |
+| `docs/Qalqan_Project_Report.pdf` | 13-page report with current screenshot evidence |
 | `docs/VERIFICATION.md` | Actual checks and their limits |
-| `docs/screenshots/` | Required screenshot list; new captures await publication |
+| `docs/screenshots/` | 17 actual captures and their source/representation notes |
 | `docs/SIS_MAPPING.md` | Explicit application of SIS 1–13; no separate 14–15 per team |
 | `docs/MARKET_ANALYSIS.md` | Named alternatives, documented features, SWOT and positioning |
 | `docs/REQUIREMENTS.md` | Ten-point evidence map to the official assignment |
+| `docs/Qalqan_Requirements_RU.pdf` | Two-page Russian checklist: status and exact evidence links |
 
 The previous 34-page report, deck and old branded figures are retained in Git history and the original repository, not in the active tree. Current report and screenshot evidence belong in docs/. See [provenance](docs/PROVENANCE.md).
 
@@ -135,3 +136,7 @@ Presentation responsibilities are suggested in [TEAM_ROLES](docs/TEAM_ROLES.md).
 ## Applying prior learning
 
 The full assignment requires explicit use of SIS 1–15. [SIS_MAPPING](docs/SIS_MAPPING.md) links the supplied SIS 1–13 themes to project evidence. The team confirms no separate SIS 14–15; the discrepancy with the PDF wording is noted, without invented topics or findings.
+
+## Verified delivery evidence
+
+Migration PR #1 is merged. Main CI passes and Dependabot has produced real updates. The Chromium evidence run passed 18 interface assertions and captured 17 images; API response images are labelled accurately. The final report is 13 pages including screenshots. Every team member still reviews and uploads their own final submission.

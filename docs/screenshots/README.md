@@ -1,7 +1,12 @@
-# Screenshot evidence still required
+# Actual screenshot evidence
 
-The code and documents are prepared in PR #1. The default-branch merge and GitHub Pages publication require approval. No new screenshots are claimed.
+Captured on 29 November 2026 by the Browser evidence workflow:
+https://github.com/K1Sula/Qalqan/actions/runs/46261115063
 
-After publication, the manual Browser evidence workflow can test the public demo and capture genuine GitHub/prototype/tool screens as downloadable artifacts. It does not submit or fabricate student work.
+- 18 browser interaction assertions passed; 17 current screenshots were captured.
+- Prototype screenshots are real Chromium renders of this prototype on an ephemeral CI HTTP test server, with fictional demo data. They are not real incidents or a public deployment.
+- Repository, migration PR, CI, Dependabot configuration and MIT images capture the actual public GitHub website UI.
+- The GitHub commits HTML page was rate-limited. The general and five author-specific commit images capture actual official REST API responses; they are not recreations of the commits-page UI.
+- Full unmodified screenshot files are stored here. The report uses a clearly labelled top-left excerpt of the Zharas response to make author/message fields readable.
 
-Required report subjects: current repository and working URL; real commits from different authors; prototype screens; tools actually used (for example CI/browser checks). Show the source URL, capture date and what each image proves. Label all prototype scenarios as simulations.
+Exact source URLs, timestamps, tested commit, browser version, observations and the HTML-rate-limit warning are recorded in ../evidence/browser-results.json.
