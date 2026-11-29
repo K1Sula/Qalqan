@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Qalqan-60+: open-source anti-panic and delegated family shield for people aged 60+. Clickable prototype.">
-<title>Qalqan-60+ clickable prototype</title>
+<meta name="description" content="Qalqan: open-source anti-panic and delegated family shield for adults facing scam pressure. Clickable prototype.">
+<title>Qalqan clickable prototype</title>
 <style>
 :root{
   --ink:#14263A; --ink2:#3B4C5E; --paper:#FBF8F3; --card:#FFFFFF; --line:#C5CFD9; --line-strong:#6B7C8D;
@@ -169,8 +169,9 @@ body.shot *{animation:none!important;transition:none!important}
 <body>
 <a class="skip" href="#phoneWrap">Skip to the prototype</a>
 <header class="page-head">
-  <h1>Qalqan-60+ · clickable prototype</h1>
-  <p>Ethical Digital Design · DPG track · KBTU, Almaty 2026 · runs offline, no cookies, no trackers, no external requests</p>
+  <h1>Qalqan · clickable prototype</h1>
+  <p>DEMO: calls, SMS, phone signals and the AI filter are simulated. Use fictional data only.</p>
+  <p>Runs offline · No account · No trackers</p>
 </header>
 <main class="stage">
   <div class="phone-col">
@@ -181,7 +182,7 @@ body.shot *{animation:none!important;transition:none!important}
           <div class="appbar" id="appbar">
             <div class="brand">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z" fill="currentColor"></path><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-              <span>Qalqan-60+</span> <small data-i18n="app_tag">Digital shield for people 60+</small>
+              <span>Qalqan</span> <small data-i18n="app_tag">Your calm digital shield</small>
             </div>
             <div class="ctrl-row">
               <div class="seg" role="group" id="langSeg" data-i18n-aria="lang_group" aria-label="Language">
@@ -259,13 +260,13 @@ body.shot *{animation:none!important;transition:none!important}
                 </div>
                 <div class="field">
                   <label for="fCode" data-i18n="ob_code">Family code word</label>
-                  <input type="password" id="fCode" autocomplete="off">
+                  <input type="password" id="fCode" autocomplete="new-password">
                   <p class="hint" data-i18n="ob_code_hint"></p>
                   <p class="err" id="eCode"></p>
                 </div>
                 <div class="field">
                   <label for="fCode2" data-i18n="ob_code2">Repeat the code word</label>
-                  <input type="password" id="fCode2" autocomplete="off">
+                  <input type="password" id="fCode2" autocomplete="new-password">
                   <p class="err" id="eCode2"></p>
                 </div>
                 <p class="warn" data-i18n="ob_code_warn"></p>
@@ -373,7 +374,7 @@ body.shot *{animation:none!important;transition:none!important}
                 <p class="warn" data-i18n="p_exit_warn"></p>
                 <div class="field">
                   <label for="pCode" data-i18n="p_exit_label">Family code word</label>
-                  <input type="password" id="pCode" autocomplete="off">
+                  <input type="password" id="pCode" autocomplete="current-password">
                 </div>
                 <p class="err" id="pExitMsg" role="status"></p>
                 <button type="submit" class="btn quiet" data-i18n="p_exit_btn">End pause</button>
@@ -391,14 +392,14 @@ body.shot *{animation:none!important;transition:none!important}
               </div>
               <div id="rStatusView" hidden>
                 <div class="browser">
-                  <div class="urlbar" id="rUrl">q60.example/s#…</div>
+                  <div class="urlbar" id="rUrl">qalqan.example/s#…</div>
                   <div class="inner">
                     <div class="lang-links" role="group" aria-label="Language / Тіл / Язык">
                       <button type="button" class="linkbtn" data-lang="kk" lang="kk">Қазақша</button>
                       <button type="button" class="linkbtn" data-lang="ru" lang="ru">Русский</button>
                       <button type="button" class="linkbtn" data-lang="en" lang="en">English</button>
                     </div>
-                    <h3 data-i18n="r_st_t">Qalqan-60+ status</h3>
+                    <h3 data-i18n="r_st_t">Qalqan status</h3>
                     <p class="msg info" id="rStActive"></p>
                     <p class="small" id="rStSince"></p>
                     <p class="small" id="rStSig"></p>
@@ -517,14 +518,14 @@ body.shot *{animation:none!important;transition:none!important}
     <ol class="log" id="log"></ol>
   </aside>
 </main>
-<footer class="page-foot">Code: MIT · Educational content: CC BY-SA 4.0 · Open data: ODC-By 1.0 · Prototype for the KBTU Ethical Digital Design course. All calls, banks and SMS are simulated.</footer>
+<footer class="page-foot">Code: MIT · Educational content: CC BY-SA 4.0 · Open data: ODC-By 1.0 · All calls, banks and SMS are simulated.</footer>
 
 <noscript><p>This prototype needs JavaScript. All logic runs locally in your browser.</p></noscript>
 
 <script type="application/json" id="i18n">
 {
 "en": {
- "app_tag": "Digital shield for people 60+",
+ "app_tag": "Your calm digital shield",
  "lang_group": "Language",
  "fs_group": "Text size",
  "fs_n_aria": "A, normal text size",
@@ -653,13 +654,13 @@ body.shot *{animation:none!important;transition:none!important}
  "demo_name": "Aigerim (daughter)",
  "r_banner": "Simulation: this is the phone of {name}",
  "r_mum": "Mum",
- "r_welcome": "Qalqan-60+: Mum added you as her trusted person. You will get a short SMS only if a stranger calls her while her bank app is open. Reply STOP to say no.",
- "r_sms_cb": "Qalqan-60+: Mum has a call from an unknown number and {sig} (since {time}). Please call her calmly. Status: {link}",
- "r_sms_manual": "Qalqan-60+: Mum pressed “I am being rushed” at {time}. Please call her calmly. Status: {link}",
+ "r_welcome": "Qalqan: Mum added you as her trusted person. You will get a short SMS only if a stranger calls her while her bank app is open. Reply STOP to say no.",
+ "r_sms_cb": "Qalqan: Mum has a call from an unknown number and {sig} (since {time}). Please call her calmly. Status: {link}",
+ "r_sms_manual": "Qalqan: Mum pressed “I am being rushed” at {time}. Please call her calmly. Status: {link}",
  "sig2_bank": "her bank app is open",
  "sig2_sms": "she has received an SMS code",
  "r_none": "No alert yet. Start a scenario first.",
- "r_st_t": "Qalqan-60+ status",
+ "r_st_t": "Qalqan status",
  "r_st_active": "A calm pause was started on Mum's phone.",
  "r_st_since": "Started at {time} · {min} min ago. A pause lasts at most 15 minutes.",
  "r_st_sig": "Signals: unknown caller + {sig}.",
@@ -674,13 +675,13 @@ body.shot *{animation:none!important;transition:none!important}
  "r_c2": "Messages and chats",
  "r_c3": "Call history or the caller's number",
  "r_c4": "Location",
- "r_nologin": "No app and no login. The status is written inside the link itself (after #), so our server never receives it.",
+ "r_nologin": "Demo status view: no app or login. This is an internal simulation, not a deployed secure status link.",
  "r_st_snapshot": "This page is a snapshot from the SMS. It cannot watch what happens next.",
  "r_back": "Back to SMS",
  "pv_t": "Privacy and data",
- "pv_ai_t": "Local AI phishing filter",
- "pv_ai_sw": "Use the local AI filter",
- "pv_ai_x": "When on, a small model on this phone looks for scam phrases in new SMS (such as “safe account” or “tell me the code”) and adds a gentle note. It never blocks, deletes or sends anything. When off, only the two-signal rule works.",
+ "pv_ai_t": "AI filter demo",
+ "pv_ai_sw": "Enable AI filter demo",
+ "pv_ai_x": "This prototype simulates an explanatory note for a preset SMS scenario. No AI model is included and no real messages are read. A future on-device filter would need separate implementation and evaluation.",
  "pv_why_t": "Last decision explained",
  "pv_why_none": "No decisions yet.",
  "why_trig": "{time}: pause started because ① unknown caller = yes and ② {sig} = yes.",
@@ -699,7 +700,7 @@ body.shot *{animation:none!important;transition:none!important}
  "pv_st3": "Language and text size.",
  "pv_st4": "Number of pauses per week (no times, no numbers) — 90 days.",
  "pv_ex_t": "Open data: help others learn about scams",
- "pv_ex_x": "Download anonymous statistics: scam types and number of pauses per week. No names, numbers, times or messages. Licence: ODC-By 1.0.",
+ "pv_ex_x": "Download demo statistics: scam types and weekly pause counts. No direct contact fields; aggregation alone does not guarantee anonymity. Licence: ODC-By 1.0.",
  "pv_json": "Download JSON",
  "pv_csv": "Download CSV",
  "pv_saved": "File saved: {file}",
@@ -713,7 +714,7 @@ body.shot *{animation:none!important;transition:none!important}
  "md_done": "All your data has been deleted from this phone."
 },
 "ru": {
- "app_tag": "Цифровой щит для людей 60+",
+ "app_tag": "Ваш спокойный цифровой щит",
  "lang_group": "Язык",
  "fs_group": "Размер текста",
  "fs_n_aria": "A, обычный размер текста",
@@ -842,13 +843,13 @@ body.shot *{animation:none!important;transition:none!important}
  "demo_name": "Айгерим (дочь)",
  "r_banner": "Симуляция: это телефон — {name}",
  "r_mum": "Мама",
- "r_welcome": "Qalqan-60+: мама добавила вас как близкого человека. Вы получите короткое SMS, только если ей позвонит незнакомец, пока открыто банковское приложение. Ответьте STOP, чтобы отказаться.",
- "r_sms_cb": "Qalqan-60+: маме звонят с незнакомого номера, и {sig} (с {time}). Пожалуйста, позвоните ей спокойно. Статус: {link}",
- "r_sms_manual": "Qalqan-60+: мама нажала «Меня торопят» в {time}. Пожалуйста, позвоните ей спокойно. Статус: {link}",
+ "r_welcome": "Qalqan: мама добавила вас как близкого человека. Вы получите короткое SMS, только если ей позвонит незнакомец, пока открыто банковское приложение. Ответьте STOP, чтобы отказаться.",
+ "r_sms_cb": "Qalqan: маме звонят с незнакомого номера, и {sig} (с {time}). Пожалуйста, позвоните ей спокойно. Статус: {link}",
+ "r_sms_manual": "Qalqan: мама нажала «Меня торопят» в {time}. Пожалуйста, позвоните ей спокойно. Статус: {link}",
  "sig2_bank": "у неё открыто банковское приложение",
  "sig2_sms": "ей пришёл SMS-код",
  "r_none": "Оповещений пока нет. Сначала запустите сценарий.",
- "r_st_t": "Статус Qalqan-60+",
+ "r_st_t": "Статус Qalqan",
  "r_st_active": "На телефоне мамы началась спокойная пауза.",
  "r_st_since": "Началась в {time} · {min} мин назад. Пауза длится не больше 15 минут.",
  "r_st_sig": "Сигналы: незнакомый номер + {sig}.",
@@ -863,13 +864,13 @@ body.shot *{animation:none!important;transition:none!important}
  "r_c2": "Сообщения и переписку",
  "r_c3": "Историю звонков и номер звонящего",
  "r_c4": "Местоположение",
- "r_nologin": "Без приложения и входа. Статус записан в самой ссылке (после #), поэтому наш сервер его не получает.",
+ "r_nologin": "Демо-экран статуса без приложения и входа. Это внутренняя симуляция, а не готовая защищённая ссылка.",
  "r_st_snapshot": "Эта страница — снимок из SMS. Она не следит за тем, что происходит дальше.",
  "r_back": "Назад к SMS",
  "pv_t": "Приватность и данные",
- "pv_ai_t": "Локальный ИИ-фильтр мошеннических SMS",
- "pv_ai_sw": "Использовать локальный ИИ-фильтр",
- "pv_ai_x": "Когда включён, небольшая модель на этом телефоне ищет фразы мошенников в новых SMS (например, «безопасный счёт» или «назовите код») и добавляет мягкую заметку. Она ничего не блокирует, не удаляет и не отправляет. Когда выключен, работает только правило двух сигналов.",
+ "pv_ai_t": "Демонстрация ИИ-фильтра",
+ "pv_ai_sw": "Включить демонстрацию фильтра",
+ "pv_ai_x": "Прототип имитирует пояснение для заданного SMS-сценария. ИИ-модели здесь нет, реальные сообщения не читаются. Будущий локальный фильтр требует отдельной разработки и проверки.",
  "pv_why_t": "Объяснение последнего решения",
  "pv_why_none": "Решений пока нет.",
  "why_trig": "{time}: пауза началась, потому что ① незнакомый номер = да и ② {sig} = да.",
@@ -888,7 +889,7 @@ body.shot *{animation:none!important;transition:none!important}
  "pv_st3": "Язык и размер текста.",
  "pv_st4": "Число пауз по неделям (без времени и номеров) — 90 дней.",
  "pv_ex_t": "Открытые данные: помогите другим узнать о мошенничестве",
- "pv_ex_x": "Скачайте анонимную статистику: типы мошенничества и число пауз по неделям. Без имён, номеров, времени и сообщений. Лицензия: ODC-By 1.0.",
+ "pv_ex_x": "Скачать демо-статистику: типы угроз и недельные счётчики пауз. Без полей контакта; агрегация сама по себе не гарантирует анонимность. Лицензия: ODC-By 1.0.",
  "pv_json": "Скачать JSON",
  "pv_csv": "Скачать CSV",
  "pv_saved": "Файл сохранён: {file}",
@@ -902,7 +903,7 @@ body.shot *{animation:none!important;transition:none!important}
  "md_done": "Все ваши данные удалены с этого телефона."
 },
 "kk": {
- "app_tag": "60+ жастағыларға арналған цифрлық қалқан",
+ "app_tag": "Сіздің сабырлы цифрлық қалқаныңыз",
  "lang_group": "Тіл",
  "fs_group": "Мәтін өлшемі",
  "fs_n_aria": "A, қалыпты мәтін өлшемі",
@@ -1031,13 +1032,13 @@ body.shot *{animation:none!important;transition:none!important}
  "demo_name": "Айгерім (қызым)",
  "r_banner": "Симуляция: бұл — {name} телефоны",
  "r_mum": "Анам",
- "r_welcome": "Qalqan-60+: анаңыз сізді сенімді адамы ретінде қосты. Бейтаныс адам банк қосымшасы ашық тұрғанда қоңырау шалса ғана, сізге қысқа SMS келеді. Бас тарту үшін STOP деп жауап беріңіз.",
- "r_sms_cb": "Qalqan-60+: анаңызға бейтаныс нөмірден қоңырау түсті және {sig} ({time} бастап). Оған сабырмен қоңырау шалыңыз. Күйі: {link}",
- "r_sms_manual": "Qalqan-60+: анаңыз {time}-де «Мені асықтырып жатыр» батырмасын басты. Оған сабырмен қоңырау шалыңыз. Күйі: {link}",
+ "r_welcome": "Qalqan: анаңыз сізді сенімді адамы ретінде қосты. Бейтаныс адам банк қосымшасы ашық тұрғанда қоңырау шалса ғана, сізге қысқа SMS келеді. Бас тарту үшін STOP деп жауап беріңіз.",
+ "r_sms_cb": "Qalqan: анаңызға бейтаныс нөмірден қоңырау түсті және {sig} ({time} бастап). Оған сабырмен қоңырау шалыңыз. Күйі: {link}",
+ "r_sms_manual": "Qalqan: анаңыз {time}-де «Мені асықтырып жатыр» батырмасын басты. Оған сабырмен қоңырау шалыңыз. Күйі: {link}",
  "sig2_bank": "оның банк қосымшасы ашық",
  "sig2_sms": "оған SMS-код келді",
  "r_none": "Әзірге хабарлама жоқ. Алдымен сценарийді бастаңыз.",
- "r_st_t": "Qalqan-60+ күйі",
+ "r_st_t": "Qalqan күйі",
  "r_st_active": "Анаңыздың телефонында сабырлы үзіліс басталды.",
  "r_st_since": "{time}-де басталды · {min} мин бұрын. Үзіліс 15 минуттан аспайды.",
  "r_st_sig": "Белгілер: бейтаныс нөмір + {sig}.",
@@ -1052,13 +1053,13 @@ body.shot *{animation:none!important;transition:none!important}
  "r_c2": "Хабарламалар мен хат-хабар",
  "r_c3": "Қоңыраулар тарихы мен қоңырау шалушының нөмірі",
  "r_c4": "Орналасқан жер",
- "r_nologin": "Қосымша да, кіру де қажет емес. Күй сілтеменің өзінде (# белгісінен кейін) жазылған, сондықтан біздің сервер оны алмайды.",
+ "r_nologin": "Қосымшасыз және тіркелусіз демо күйі. Бұл дайын қорғалған сілтеме емес, ішкі көрсетілім.",
  "r_st_snapshot": "Бұл бет — SMS-тегі сәттік көрініс. Ол әрі қарай не болатынын бақыламайды.",
  "r_back": "SMS-ке оралу",
  "pv_t": "Құпиялылық және деректер",
- "pv_ai_t": "Алаяқ SMS-терге арналған жергілікті ЖИ-сүзгі",
- "pv_ai_sw": "Жергілікті ЖИ-сүзгіні қолдану",
- "pv_ai_x": "Қосулы кезде осы телефондағы шағын модель жаңа SMS-терден алаяқ сөздерін іздейді (мысалы, «қауіпсіз шот» немесе «кодты айтыңыз») және жұмсақ ескертпе қосады. Ол ештеңені бұғаттамайды, өшірмейді және жібермейді. Өшірулі кезде тек екі белгі ережесі жұмыс істейді.",
+ "pv_ai_t": "ЖИ-сүзгі көрсетілімі",
+ "pv_ai_sw": "Сүзгі көрсетілімін қосу",
+ "pv_ai_x": "Прототип дайын SMS сценарийіне түсіндірмені көрсетеді. Мұнда ЖИ моделі жоқ, нақты хабарламалар оқылмайды. Болашақ жергілікті сүзгіні бөлек әзірлеп, тексеру қажет.",
  "pv_why_t": "Соңғы шешімнің түсіндірмесі",
  "pv_why_none": "Әзірге шешім жоқ.",
  "why_trig": "{time}: үзіліс басталды, себебі ① бейтаныс нөмір = иә және ② {sig} = иә.",
@@ -1077,7 +1078,7 @@ body.shot *{animation:none!important;transition:none!important}
  "pv_st3": "Тіл және мәтін өлшемі.",
  "pv_st4": "Апта бойынша үзілістер саны (уақытсыз, нөмірсіз) — 90 күн.",
  "pv_ex_t": "Ашық деректер: басқаларға алаяқтық туралы білуге көмектесіңіз",
- "pv_ex_x": "Анонимді статистиканы жүктеп алыңыз: алаяқтық түрлері және апта бойынша үзілістер саны. Аттар, нөмірлер, уақыт және хабарламалар жоқ. Лицензия: ODC-By 1.0.",
+ "pv_ex_x": "Демо статистиканы жүктеу: қауіп түрлері мен апталық үзіліс саны. Байланыс деректері жоқ; топтастыру анонимділікке кепілдік бермейді. Лицензия: ODC-By 1.0.",
  "pv_json": "JSON жүктеу",
  "pv_csv": "CSV жүктеу",
  "pv_saved": "Файл сақталды: {file}",
@@ -1094,14 +1095,14 @@ body.shot *{animation:none!important;transition:none!important}
 </script>
 <script type="application/json" id="dataset">
 {
-  "name": "Qalqan-60+ open scam-script taxonomy (non-PII)",
+  "name": "Qalqan open scam-script taxonomy (non-PII)",
   "version": "1.0.0",
   "updated": "2026-11",
   "license": "ODC-By-1.0",
   "license_url": "https://opendatacommons.org/licenses/by/1-0/",
-  "attribution": "Qalqan-60+ contributors",
+  "attribution": "Qalqan contributors",
   "languages": ["kk", "ru", "en"],
-  "pii_statement": "Contains no personal data. Phrases are generic paraphrases of scam scripts described in public awareness materials and media reports. No names, phone numbers, card or account numbers, links, locations or victim stories are included.",
+  "pii_statement": "Illustrative paraphrased scam phrases, intended to exclude direct identifiers. A simple identifier-pattern scan is provided, not a guarantee that every privacy risk is absent. Source-by-source provenance remains to be documented.",
   "fields": {
     "categories.id": "Stable identifier of the threat type",
     "categories.name": "Short name of the threat type in kk / ru / en",
@@ -1242,8 +1243,8 @@ body.shot *{animation:none!important;transition:none!important}
   'use strict';
   var I18N = JSON.parse(document.getElementById('i18n').textContent);
   var DATA = JSON.parse(document.getElementById('dataset').textContent);
-  var LS_SETTINGS = 'q60.settings.v1';
-  var LS_EVENTS = 'q60.events.v1';
+  var LS_SETTINGS = 'qalqan.settings.v1';
+  var LS_EVENTS = 'qalqan.events.v1';
   var params = new URLSearchParams(location.search);
   var SHOT = params.get('shot');
   function $(s, r) { return (r || document).querySelector(s); }
@@ -1539,7 +1540,7 @@ body.shot *{animation:none!important;transition:none!important}
   /* ---------- screen 5: relative's phone ---------- */
   function linkFor(a) {
     var code = a.trigger === 'manual' ? 'm' : (a.trigger === 'sms' ? 'cs' : 'cb');
-    return 'q60.example/s#v1-' + code + '-' + a.time.replace(':', '');
+    return 'qalqan.example/s#v1-' + code + '-' + a.time.replace(':', '');
   }
   function renderRelative() {
     var name = S.trustedName || t('demo_name');
@@ -1607,7 +1608,7 @@ body.shot *{animation:none!important;transition:none!important}
     var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
     $('#exMsg').textContent = t('pv_saved', { file: name });
-    log('Export: ' + name + ' (aggregated counts + taxonomy, no personal data)');
+    log('Export: ' + name + ' (demo weekly counts + taxonomy; no direct contact fields)');
   }
   function exportData(fmt) {
     var week = isoWeek(now());
@@ -1615,23 +1616,25 @@ body.shot *{animation:none!important;transition:none!important}
     var tax = DATA.patterns.map(function (p) { return { id: p.id, category: p.category, channel: p.channel.join('|'), asks_for: p.asks_for.join('|'), red_flags: p.red_flags.join('|') }; });
     if (fmt === 'json') {
       var obj = {
-        dataset: 'Qalqan-60+ anonymised threat statistics', schema_version: '1.0', generated_week: week,
-        license: 'ODC-By-1.0', license_url: 'https://opendatacommons.org/licenses/by/1-0/', attribution: 'Qalqan-60+ contributors',
-        privacy: 'No names, phone numbers, message text, exact times or locations. Counts are grouped by ISO week. When pooled from many phones, counts below 5 are suppressed before publication.',
+        dataset: 'Qalqan demo threat statistics', schema_version: '1.0', generated_week: week,
+        license: 'ODC-By-1.0', license_url: 'https://opendatacommons.org/licenses/by/1-0/', attribution: 'Qalqan contributors',
+        privacy: 'Demo export only. No direct identifiers. Weekly counts may still reveal behaviour; aggregation is not a guarantee of anonymity. No public pooling or suppression service is implemented.',
         pause_counts: counts, threat_taxonomy: tax, taxonomy_version: DATA.version
       };
-      download('qalqan60_open_data_' + week + '.json', 'application/json', JSON.stringify(obj, null, 2));
+      download('qalqan_open_data_' + week + '.json', 'application/json', JSON.stringify(obj, null, 2));
     } else {
       var rows = ['record_type,week,trigger,outcome,ai_filter,called_trusted_person,count,pattern_id,category,channel,asks_for,red_flags'];
       counts.forEach(function (c) { rows.push(['pause_count', c.week, c.trigger, c.outcome, c.ai_filter, c.called_trusted_person, c.count, '', '', '', '', ''].join(',')); });
       tax.forEach(function (p) { rows.push(['taxonomy', '', '', '', '', '', '', p.id, p.category, p.channel, p.asks_for, p.red_flags].join(',')); });
-      download('qalqan60_open_data_' + week + '.csv', 'text/csv;charset=utf-8', '﻿' + rows.join('\r\n') + '\r\n');
+      download('qalqan_open_data_' + week + '.csv', 'text/csv;charset=utf-8', '﻿' + rows.join('\r\n') + '\r\n');
     }
   }
   var lastFocus = null;
   function openModal() { lastFocus = document.activeElement; $('#modal').hidden = false; $('#mdNo').focus(); log('Delete dialog opened (equal buttons, no confirmshaming)'); }
   function closeModal() { $('#modal').hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
   function deleteAll() {
+    clearTimers(); st.scenario = null; st.relView = 'sms';
+    $('#log').textContent = ''; $('#pCode').value = '';
     store.del(LS_SETTINGS); store.del(LS_EVENTS);
     var keep = { lang: S.lang, fs: S.fs };
     S = Object.assign({}, DEFAULTS, keep); EVENTS = [];
@@ -1766,8 +1769,8 @@ body.shot *{animation:none!important;transition:none!important}
       case 'r1': demo(); st.alert = { time: '14:02', trigger: 'bank', start: Date.now() - 180000 }; st.relView = 'sms'; show('s5', { noFocus: true }); break;
       case 'r2': demo(); st.alert = { time: '14:02', trigger: 'bank', start: Date.now() - 180000 }; st.relView = 'status'; show('s5', { noFocus: true }); break;
       case 'v1': demo(); st.lastDecision = { time: '14:02', kind: 'sms', trigger: true, reason: 'two_signals', ai: true }; S.consentAi = true; show('s6', { noFocus: true }); break;
-      case 'v2': demo(); show('s6', { noFocus: true }); $('#screens').scrollTop = $('#pvExport').offsetTop - 10; $('#exMsg').textContent = t('pv_saved', { file: 'qalqan60_open_data_2026-W47.json' }); $('#modal').hidden = false; break;
-      case 'v3': demo(); show('s6', { noFocus: true }); $('#screens').scrollTop = $('#pvExport').offsetTop - 10; $('#exMsg').textContent = t('pv_saved', { file: 'qalqan60_open_data_2026-W47.json' }); break;
+      case 'v2': demo(); show('s6', { noFocus: true }); $('#screens').scrollTop = $('#pvExport').offsetTop - 10; $('#exMsg').textContent = t('pv_saved', { file: 'qalqan_open_data_2026-W47.json' }); $('#modal').hidden = false; break;
+      case 'v3': demo(); show('s6', { noFocus: true }); $('#screens').scrollTop = $('#pvExport').offsetTop - 10; $('#exMsg').textContent = t('pv_saved', { file: 'qalqan_open_data_2026-W47.json' }); break;
       default: show('s1', { noFocus: true });
     }
     fit();

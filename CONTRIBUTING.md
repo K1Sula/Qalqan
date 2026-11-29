@@ -1,4 +1,4 @@
-# Contributing to Qalqan-60+
+# Contributing to Qalqan
 
 Thank you for helping older people stay safe from phone fraud without losing their privacy or dignity.
 You do not need to be a programmer: **designers, translators, researchers, social workers and older adults
@@ -13,7 +13,7 @@ By taking part you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 | A **coder** | fix bugs, improve accessibility, build the Android proof of concept, extend the checks in `tools/validate.py` |
 | A **designer** | improve the six screens, test contrast and text sizes, design the printable stop card |
 | A **translator** | review Kazakh and Russian texts, add a Latin-script Kazakh locale, simplify wording |
-| A **researcher** | improve the survey and interview guides, run usability tests with people aged 60+ |
+| A **researcher** | improve the survey and interview guides, run usability tests with adult users, including older adults |
 | Anyone | report a new scam script (paraphrased, without personal data), suggest clearer wording |
 
 ## Good first issues
@@ -31,8 +31,8 @@ Look for issues labelled [`good first issue`](../../labels/good%20first%20issue)
 The prototype has **no build step**. Open `src/index.html` in any modern browser; it works offline.
 
 ```bash
-git clone https://github.com/<team-account>/qalqan-60plus.git
-cd qalqan-60plus
+git clone https://github.com/bissembayevd/Qalqan-60plus.git
+cd Qalqan-60plus
 # run the same checks as CI
 npm install            # installs html-validate (development only)
 npm run lint:html      # HTML validation
@@ -52,8 +52,8 @@ These are design red lines. Pull requests that break them will not be merged —
 
 - **No surveillance.** Do not add call recording, chat or message reading (except the optional on-device SMS
   filter), contact-list upload, location, analytics, trackers or remote control by relatives.
-- **No network calls from the core.** The prototype keeps `Content-Security-Policy: default-src 'none'`.
-  The planned Android app must not request the Internet permission.
+- **No unexpected network calls from the demo.** The prototype keeps `Content-Security-Policy: default-src 'none'`.
+  Any future mobile permission and messaging design requires a separate feasibility and privacy review.
 - **No dark patterns.** No false urgency, red flashing alarms, confirmshaming, nagging, hidden SMS or
   obstruction of deletion or consent withdrawal.
 - **Calls are never blocked** and a wrong code word never locks anyone out.
@@ -79,6 +79,10 @@ These are design red lines. Pull requests that break them will not be merged —
 ## Pull requests
 
 - One topic per pull request; describe *why* the change helps older users.
-- Run the checks above before you push. CI must be green.
+- Run the checks above before you push. The local checks must pass; verify the actual GitHub CI result separately.
 - Screenshots are welcome for visual changes (use the `?shot=` states of the prototype).
 - By contributing you agree that code is licensed under MIT, content under CC BY-SA 4.0 and data under ODC-By 1.0.
+
+## Record real collaboration
+
+Use your own account and a meaningful branch/PR. Link the issue and ask another member for review. Do not create fake authors or empty commits to imitate teamwork. Update docs/TEAM_ROLES.md with actual evidence.

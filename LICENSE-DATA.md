@@ -1,19 +1,10 @@
-# Licence for open data: ODC-By 1.0
+# License for open data: ODC-By 1.0
 
-The open dataset in `data/` (`scam_patterns_non_pii.json`, `scam_patterns_non_pii.csv`) and the anonymised
-statistics exported from the prototype are made available under the
-**Open Data Commons Attribution License v1.0** (ODC-By 1.0):
+The illustrative taxonomy in data/ and its copy embedded in the prototype are available under the Open Data Commons Attribution License v1.0:
 https://opendatacommons.org/licenses/by/1-0/
 
-Attribution: “Qalqan-60+ contributors, ODC-By 1.0”.
+Attribution: “Qalqan contributors, ODC-By 1.0”. The license does not override third-party rights or privacy obligations.
 
-## No personal data
+The prototype labels exported demo statistics with this license as well. Do not use or publish real personal-use exports without a separate risk/rights review. Weekly aggregation does not itself establish anonymity, and no public pooling or small-count suppression service is implemented.
 
-The dataset contains no personal data. Phrases are generic paraphrases of scam scripts described in public
-awareness materials and media reports. It contains no names, phone numbers, card or account numbers, links,
-locations or victim stories. `tools/validate.py` checks every phrase for phone numbers, e-mail addresses, links
-and card numbers on every change.
-
-Statistics exported from the prototype contain only weekly counts (ISO week, trigger type, outcome, AI filter
-on or off, whether the trusted person was called). When contributions from many phones are pooled for
-publication, counts below 5 are suppressed.
+The taxonomy is intended to contain illustrative paraphrases without direct identifiers. The provided scan checks simple phone/e-mail/link/card patterns only. The supplied materials did not include a source-by-source provenance log; add source URLs, dates, adaptation and rights notes before claiming verified provenance.

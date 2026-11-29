@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repository checks for Qalqan-60+ (run locally or in CI): python tools/validate.py
+"""Repository checks for Qalqan (run locally or in CI): python tools/validate.py
 
 1. data/scam_patterns_non_pii.json is valid and complete (ids, categories, kk/ru/en phrases, red-flag codes).
 2. The open data contains no personal data patterns (phone numbers, e-mails, links, card numbers).
@@ -130,4 +130,4 @@ if errors:
         print('  -', e)
     sys.exit(1)
 print(f'OK: {len(data["patterns"])} patterns, {len(cats)} categories, '
-      f'{len(i18n["en"]) if i18n else 0} interface texts in {len(LANGS)} languages, no PII, no external requests.')
+      f'{len(i18n["en"]) if i18n else 0} interface texts in {len(LANGS)} languages, identifier-pattern scan clear, no external resource attributes.')

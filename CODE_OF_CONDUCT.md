@@ -114,7 +114,7 @@ community.
 
 ## Project-specific addendum
 
-Qalqan-60+ works with a sensitive topic. In addition to the rules above:
+Qalqan works with a sensitive topic. In addition to the rules above:
 
 * Never post real victims' names, phone numbers, screenshots of chats, bank
   details or recordings in issues, pull requests or discussions. Paraphrase scam

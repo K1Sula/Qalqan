@@ -1,19 +1,7 @@
 # Security policy
 
-Qalqan-60+ protects people in stressful moments, so security problems matter even in the prototype.
+This is an educational prototype. The code-word digest (including a non-cryptographic fallback), localStorage and simulated status link are not production security controls. Do not enter real contacts, code words or financial information.
 
-## Reporting a vulnerability
+Scope: `src/`, root HTML, dataset, tools and workflows. Reviewers should consider data leakage, unexpected external requests, unsafe warning text, reset/deletion behaviour and abuse of trusted-person flows.
 
-Please **do not** open a public issue. Use GitHub’s private vulnerability reporting
-(*Security → Report a vulnerability*) or the private contact in [GOVERNANCE.md](GOVERNANCE.md).
-We will answer within 7 days.
-
-Useful reports include: ways to make the prototype send data over the network, ways to read the family code word,
-ways for a third party to end or suppress a pause, and texts that a scammer could misuse.
-
-## Scope
-
-- `src/index.html` (prototype), `tools/`, `.github/workflows/`
-- the open dataset in `data/` (for example, a phrase that contains personal data)
-
-Never include real victims’ personal data in a report.
+No monitored private reporting channel is configured. Maintainers must publish one in [GOVERNANCE.md](GOVERNANCE.md), or verify GitHub private vulnerability reporting, before real public use. Do not publish personal data or exploitable details in a public issue. No response time is guaranteed until maintainers accept responsibility.

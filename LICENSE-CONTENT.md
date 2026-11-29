@@ -1,8 +1,8 @@
 # Licence for educational content: CC BY-SA 4.0
 
-Copyright © 2026 Qalqan-60+ contributors.
+Copyright © 2026 Qalqan contributors.
 
-The educational anti-fraud content of Qalqan-60+ is licensed under the
+The educational anti-fraud content of Qalqan is licensed under the
 **Creative Commons Attribution-ShareAlike 4.0 International** licence (CC BY-SA 4.0):
 https://creativecommons.org/licenses/by-sa/4.0/legalcode
 
@@ -16,7 +16,7 @@ https://creativecommons.org/licenses/by-sa/4.0/legalcode
 
 You may share and adapt this content for any purpose, including commercial use (for example a bank brochure or an NGO leaflet), **if you**
 
-1. give appropriate credit: “Qalqan-60+ contributors, CC BY-SA 4.0”, with a link to the licence and an indication of changes; and
+1. give appropriate credit: “Qalqan contributors, CC BY-SA 4.0”, with a link to the licence and an indication of changes; and
 2. share your adaptation under the same licence, so that anti-fraud education stays open.
 
 ## Why ShareAlike

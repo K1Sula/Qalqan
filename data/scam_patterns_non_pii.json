@@ -1,12 +1,12 @@
 {
-  "name": "Qalqan-60+ open scam-script taxonomy (non-PII)",
+  "name": "Qalqan open scam-script taxonomy (non-PII)",
   "version": "1.0.0",
   "updated": "2026-11",
   "license": "ODC-By-1.0",
   "license_url": "https://opendatacommons.org/licenses/by/1-0/",
-  "attribution": "Qalqan-60+ contributors",
+  "attribution": "Qalqan contributors",
   "languages": ["kk", "ru", "en"],
-  "pii_statement": "Contains no personal data. Phrases are generic paraphrases of scam scripts described in public awareness materials and media reports. No names, phone numbers, card or account numbers, links, locations or victim stories are included.",
+  "pii_statement": "Illustrative paraphrased scam phrases, intended to exclude direct identifiers. A simple identifier-pattern scan is provided, not a guarantee that every privacy risk is absent. Source-by-source provenance remains to be documented.",
   "fields": {
     "categories.id": "Stable identifier of the threat type",
     "categories.name": "Short name of the threat type in kk / ru / en",

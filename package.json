@@ -1,14 +1,17 @@
 {
-  "name": "qalqan-60plus",
+  "name": "qalqan",
   "version": "0.2.0",
   "private": true,
-  "description": "Qalqan-60+: open-source anti-panic and delegated family shield against phone fraud for people aged 60+ (clickable prototype, open data, documentation).",
+  "description": "Qalqan: offline anti-scam browser prototype. Calls, SMS and AI are simulated.",
   "license": "MIT",
   "scripts": {
     "lint:html": "html-validate src/index.html index.html",
     "test": "npm run lint:html"
   },
   "devDependencies": {
-    "html-validate": "^11.21.1"
+    "html-validate": "11.21.1"
+  },
+  "engines": {
+    "node": ">=24.8.0"
   }
 }

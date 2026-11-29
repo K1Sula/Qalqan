@@ -1,202 +1,130 @@
-# Qalqan-60+ — a calm, zero-surveillance shield against phone fraud for people aged 60+
+# Qalqan
 
-[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
-Code: MIT · Content: CC BY-SA 4.0 · Data: ODC-By 1.0 · SDG 10.2 · SDG 16.4 / 16.a
+[![CI](https://github.com/bissembayevd/Qalqan-60plus/actions/workflows/ci.yml/badge.svg)](https://github.com/bissembayevd/Qalqan-60plus/actions/workflows/ci.yml)
 
-*Qalqan* (қалқан) means “shield” in Kazakh. Qalqan-60+ is an open-source **Digital Public Good** concept that
-interrupts phone, messenger and SMS-code scams at the moment of persuasion, and lets a trusted relative help —
-**without** seeing the older person’s messages, balances, call logs or location.
+[Repository](https://github.com/bissembayevd/Qalqan-60plus) · [Merged collaboration PRs](https://github.com/bissembayevd/Qalqan-60plus/pulls?q=is%3Apr+is%3Amerged) · [MIT code license](https://github.com/bissembayevd/Qalqan-60plus/blob/main/LICENSE)
 
-> Student project of the course *Open Source* (DPG track), Kazakh-British Technical University,
-> Almaty, 2026. This repository contains a working clickable prototype, an open dataset, governance documents,
-> the group report and the pitch deck. It is a concept, not a production app.
+An open-source, offline prototype that helps people pause during a suspicious call, recognise pressure and contact someone they trust. “Qalqan” means “shield” in Kazakh.
 
-## Contents
+**Status:** team prototype aligned with DPG principles; not a DPGA-recognised DPG and not a production fraud detector. Calls, SMS, device signals, status links and the AI filter are simulated. No evidence of reduced fraud losses has been collected.
 
-- [Problem and solution](#problem-and-solution)
-- [Live prototype and design rationale](#live-prototype-and-design-rationale)
-- [DPG Standard compliance (9 indicators)](#dpg-standard-compliance-9-indicators)
-- [SDG mapping](#sdg-mapping)
-- [Quick start](#quick-start)
-- [Architecture](#architecture)
-- [Repository structure](#repository-structure)
-- [Contributing](#contributing)
-- [Licences](#licences)
-- [Team and AI disclosure](#team-and-ai-disclosure)
+## Description and target users
+
+For adults facing phone or message scams in Kazakhstan, especially older adults and people with limited confidence using digital services. There is no age gate. A trusted person can be a relative, friend, neighbour or support worker; using a family member is not required.
 
 ## Problem and solution
 
-**Problem.** Scam scripts win by speed, not by technology: “this is the bank security service”, “act now”,
-“tell no one”, “dictate the SMS code”, “move your money to a safe account”. In 2025 participants of the national
-Anti-Fraud Forum counted 26.3 thousand internet-fraud cases, and the Prosecutor General’s Office reported about
-12.2 bn KZT of damage from internet fraud. Kazakhstan has about 2.8 million people aged 60+ (almost 14 %). With age,
-processing speed and working memory slow down, so deliberate thinking loses the race against a scripted caller.
-Existing protections (call blocking, the Anti-Fraud Center, the Stop-credit self-ban) act on networks and
-transactions — not on the minute when a person is persuaded to act with their own hands. “Parental control” apps
-answer with surveillance. Sources and exact scopes of every figure are given in the report (`docs/`).
+Scammers use urgency, secrecy and requests for codes or transfers. People need a calm way to interrupt that pressure without handing private messages or finances to a relative.
 
-**Solution — the twist: ethical friction and delegated access without surveillance.**
+Qalqan demonstrates a pause, a checklist of suspicious phrases and a call-back path. The manual “I am being rushed” button is available. An optional automatic scenario illustrates a proposed rule: an unknown call together with a bank-app or SMS-code event starts a pause. The demo runs for 15 seconds; the proposed 15-minute duration remains an untested design choice. The prototype does not control a real banking app or prevent a transfer.
 
-1. **Zero-button trigger.** A pause starts by itself only when two signals coincide on the phone:
-   ① a call from a number that is not in the contacts (numbers saved less than 24 hours ago count as unknown) and
-   ② the banking app opens or an SMS code arrives. One signal alone does nothing. A manual “I am being rushed”
-   button remains as a backup.
-2. **Script-breaking pause.** A calm 15-minute overlay with a breathing cue mirrors the scammer’s exact phrases.
-   It can be ended early only with a **family code word** (recall, not a reflex click) — and it warns that anyone
-   who dictates the word is a scammer. Calls are never blocked; a wrong word never locks anyone out.
-3. **Zero-app delegated access.** One ordinary SMS goes to a trusted relative, with a no-login link showing only a
-   status snapshot and a “call Mum calmly” button. The status travels after `#` in the link, so the server never
-   receives it.
-4. **Accessibility, AI oversight and data control.** Kazakh, Russian and English; text sizes A / A+ / A++;
-   WCAG 2.1 AA; an optional, offline AI phishing filter that is off by default and explains itself; one-button
-   export of anonymised statistics and one-button deletion of all data.
+## SDG alignment
 
-## Live prototype and design rationale
+**Primary: SDG 10, target 10.2.** Accessible anti-scam guidance aims to support participation in digital services regardless of age or disability. Three languages (Kazakh, Russian, English), adjustable text and a trusted-person flow support this aim. This is a proposed contribution, not proof that a UN indicator has improved.
 
-Open [`src/index.html`](src/index.html) in any modern browser (double-click is enough; it works offline).
-When GitHub Pages is enabled for this repository, the prototype is served at
-`https://<team-account>.github.io/qalqan-60plus/src/`.
+**Secondary: SDG 16, target 16.4.** Anti-scam education is conceptually related to combating organised crime. There is no measured crime reduction or institutional partnership. Target 16.a is a possible future link if institutions actually adopt the materials.
 
-The page shows a 390 × 844 phone and a **live demo control panel** for presentations:
+Official targets: [UN SDG 10](https://sdgs.un.org/goals/goal10), [UN SDG 16](https://sdgs.un.org/goals/goal16).
 
-| Screen | What it demonstrates |
-|---|---|
-| 1 · Onboarding and consent | Plain-language guarantees; three separate consents, none pre-ticked; trusted person (gets a welcome SMS, can reply STOP); family code word stored only as a salted hash |
-| 2 · Calm home shield | Status, the clear-box rule (① + ② together), language and text-size switches |
-| 3 · Scam scenario | Unknown call + banking app → the pause starts with no button; a trusted contact calling → no pause |
-| 4 · 15-minute pause | Timer and breathing cue, scammer-script mirror, call buttons, code-word exit, calm wrong-word message |
-| 5 · Relative’s phone | Ordinary SMS and the no-login status page that lists what it can never show |
-| 6 · Privacy, AI and open data | AI filter switch with “last decision explained”, consent withdrawal, JSON/CSV export, delete-all dialog |
+## Usage
 
-Panel controls: pause length (15-second demo / real 15 minutes), jump to screens (keys **1–6**), four scenarios,
-*Fill demo data* (code word **Barsik**), *Reset demo*, and a clear-box log of every decision.
+Open [src/index.html](src/index.html) directly in a modern browser. No installation or account is needed. Use fictional data only: demo settings persist in this browser until deleted.
 
-**Why friction here is ethical.** Dark patterns add friction to what is good for the user (deleting an account)
-and remove it from what is good for the business. Qalqan does the opposite: the pause is transparent, chosen in
-advance, reversible with the user’s own word, capped at 15 minutes and aimed only at what the scammer wants.
-We deliberately refused false urgency (no red flashing alarms), confirmshaming, nagging, sneaking and obstruction.
+1. Click **Fill demo data** (demo code word: **Barsik**).
+2. Run **Unknown call + banking app opens**. The pause starts in the simulation.
+3. Select a suspicious phrase; try a wrong code word, then **Barsik**.
+4. Open screen 5 for the simulated SMS/status view.
+5. Run **Trusted contact calls + banking app** to demonstrate the known-contact case.
+6. On screen 6, export demo JSON/CSV and use **Delete all my data**.
 
-**Accessibility (WCAG 2.1 AA).** Body text contrast 14.5:1, buttons 7.5:1, non-text contrast ≥ 4.3:1; text sizes
-18 / 21 / 24 px plus browser zoom; native controls with a visible focus ring; live regions for the timer and
-verdicts; language of the phone area switches to `kk`, `ru` or `en`; no flashing and support for reduced motion.
+Use screen buttons **1–6**, or the corresponding number keys outside input fields. The status URL with `.example` is deliberately fictional. The public repository is linked above. GitHub Pages is not configured; open the local HTML file. A hosted prototype is optional for the supplied assignment.
 
-## DPG Standard compliance (9 indicators)
-
-| # | DPG indicator | Status | Evidence in this repository |
-|---|---|---|---|
-| 1 | Relevance to the SDGs | Met | [SDG mapping](#sdg-mapping); report Section 1.1 |
-| 2 | Use of approved open licences | Met | [`LICENSE`](LICENSE) (MIT), [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md) (CC BY-SA 4.0), [`LICENSE-DATA.md`](LICENSE-DATA.md) (ODC-By 1.0) |
-| 3 | Clear ownership | Met; long-term steward planned | Copyright holders in `LICENSE`; stewardship plan in [`GOVERNANCE.md`](GOVERNANCE.md) |
-| 4 | Platform independence | Met | Plain HTML, CSS and JavaScript; no build step, no proprietary dependencies, no external requests |
-| 5 | Documentation | Met | This README, [`CONTRIBUTING.md`](CONTRIBUTING.md), [`PRIVACY.md`](PRIVACY.md), [`data/README.md`](data/README.md), report in `docs/` |
-| 6 | Mechanism for extracting non-personal data and content | Met | JSON/CSV export on screen 6; [`data/scam_patterns_non_pii.json`](data/scam_patterns_non_pii.json) and `.csv` |
-| 7 | Adherence to privacy and applicable laws | Met by design; legal review planned | [`PRIVACY.md`](PRIVACY.md): data map, GDPR and Kazakhstan Law No. 94-V |
-| 8 | Adherence to standards and best practices | Met; screen-reader test planned | WCAG 2.1 AA audit (report 2.5); HTML validation and data checks in CI |
-| 9 | Do no harm by design (privacy and security, inappropriate content, harassment) | Met; monitoring planned | No collection by architecture; no user-generated content; reviewed dataset; [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md); red lines in [`GOVERNANCE.md`](GOVERNANCE.md) |
-
-## SDG mapping
-
-| SDG | Target | How Qalqan-60+ contributes |
-|---|---|---|
-| **10 Reduced inequalities** (primary) | **10.2** Inclusion of all, irrespective of age or disability | Older people can keep using digital banking and public services safely and independently; three languages and three text sizes; relatives need only SMS |
-| **16 Peace, justice and strong institutions** (secondary) | **16.4** Combat organised crime | Interrupts organised scam scripts at the moment of persuasion |
-| | **16.a** Strengthen institutions to prevent crime | Open, non-personal scam-script taxonomy and anonymised statistics that anti-fraud institutions and NGOs can reuse |
-
-## Quick start
+### Development checks
 
 ```bash
-# 1. Try it — no installation needed
-open src/index.html            # or double-click the file
-
-# 2. Run the same checks as CI
-npm install                    # html-validate (development only)
+npm install
 npm run lint:html
-python tools/validate.py       # dataset, PII scan, CSV, translation parity, offline guarantee
+python3 tools/validate.py
 ```
 
-Usage at a defence: press **Fill demo data**, run **Unknown call + banking app opens**, tick a phrase in the script
-mirror, type a wrong word, then **Barsik**; open **5 · Relative’s phone** and tap the link; finish with
-**Trusted contact calls + banking app** to show that there is no false alarm.
+The Python validator checks dataset structure, simple identifier patterns, JSON/CSV consistency, translation-key parity and embedded data. These checks do not prove anonymity, translation quality, complete accessibility or legal compliance.
 
-Deterministic screenshot states for documents: `src/index.html?shot=p2&lang=kk&fs=2` (states `ob1 ob2 ob3 home sc0 sc1 sc2 p1 p2 p3 r1 r2 v1 v2 v3`).
+## Concept analysis
 
-## Architecture
+**Value proposition:** a calm, understandable pause and trusted-person contact with minimal exposure of private information. It complements bank warnings and education.
 
-```
- Senior's Android phone (everything on the device)              Relative's phone (no app)
- ┌─────────────────────────────────────────────────┐            ┌───────────────────────────┐
- │ OS signals, read only as yes/no:                │            │ Standard SMS              │
- │  • call from a number not in contacts (>24 h)   │   SMS      │  "unknown call + bank app"│
- │  • banking app in the foreground                │ ─────────► │  + link …/s#v1-cb-1402    │
- │  • new SMS contains a one-time code             │ (consent)  │ Browser reads the #part;  │
- │            │                    │               │            │ static host never sees it │
- │            ▼                    ▼               │            └───────────────────────────┘
- │  Two-signal rule (deterministic)   Local AI filter (optional, note only)
- │            │                                    │            Open data (only on "Export")
- │            ▼                                    │            ┌───────────────────────────┐
- │  Pause overlay: script mirror · call · code word│ ─────────► │ weekly counts + taxonomy   │
- │  Storage: settings · trusted person · code-word │  (user)    │ ODC-By, counts < 5 hidden  │
- │  hash · weekly counters (90 days)               │            └───────────────────────────┘
- │  No Internet permission in the core app         │
- └─────────────────────────────────────────────────┘
- Never collected: call audio · chats · contact list · balances · location · caller's number · tracking IDs
-```
+| SWOT | Assessment |
+|---|---|
+| Strengths | Offline demo; open source; three languages; no account; transparent trigger scenario |
+| Weaknesses | No native mobile integration; no user study results; untested pause duration; weak prototype-only code-word protection |
+| Opportunities | Co-design with users; NGO education; community translation; independent mobile feasibility work |
+| Threats | False confidence; attacker adaptation; coercive trusted contacts; platform permission limits; difficult maintenance |
 
-The prototype simulates the signals. A real Android build would use call-screening and usage-statistics
-interfaces rather than the accessibility service where possible; iOS allows only the manual mode.
+**Positioning:** bank/network tools focus on transactions or known threats; educational material teaches general awareness; family monitoring may expose private information. Qalqan explores a voluntary pause during pressure and limited trusted-person support. These are conceptual categories, not a verified market comparison. See [concept analysis](docs/CONCEPT_ANALYSIS.md).
 
-## Repository structure
+## DPG self-assessment
 
-```
-qalqan-60plus/
-├── index.html                      # redirect to the prototype (GitHub Pages)
-├── src/index.html                  # single-file clickable prototype (HTML + CSS + JS, offline)
-├── data/
-│   ├── scam_patterns_non_pii.json  # 24 scam-script patterns, 12 categories, kk/ru/en (ODC-By 1.0)
-│   ├── scam_patterns_non_pii.csv   # same data as CSV
-│   └── README.md                   # data dictionary
-├── docs/
-│   ├── Qalqan-60_Group_Report.docx # group report (KBTU format)
-│   ├── Qalqan-60_Pitch_Deck.pptx   # 12 slides with speaker notes
-│   ├── PITCH_SCRIPT.md             # timed 5-speaker script, demo steps, Q&A preparation
-│   ├── SUBMISSION_CHECKLIST.md     # KBTU formatting and submission checklist
-│   └── figures/                    # diagrams and screenshots (CC BY-SA 4.0)
-├── tools/validate.py, make_csv.py  # repository checks and CSV generator
-├── .github/                        # CI workflow, Dependabot, issue and PR templates
-├── LICENSE, LICENSE-CONTENT.md, LICENSE-DATA.md
-└── CONTRIBUTING.md, CODE_OF_CONDUCT.md, PRIVACY.md, GOVERNANCE.md, SECURITY.md
-```
+The [DPGA Standard](https://www.digitalpublicgoods.net/standard) has nine indicators, with privacy/security, content and harassment covered under indicator 9. Recognition requires DPGA review; this repository provides evidence and gaps only.
 
-## Contributing
+| Indicator | Evidence / remaining gap |
+|---|---|
+| 1. SDG relevance | Proposed connection to SDG 10.2; impact unmeasured |
+| 2. Open licensing | MIT code; CC BY-SA 4.0 educational content; ODC-By 1.0 data. Check ownership and source rights before publication |
+| 3. Clear ownership | Contributor copyright notice exists; five names/accounts are listed below; private reporting contacts still require confirmation |
+| 4. Platform independence | HTML/CSS/JS demo works without a proprietary service. Native automation is not implemented |
+| 5. Documentation | README, contribution, data, privacy, governance and security documents; repository, team and merged PR evidence linked below |
+| 6. Data extraction | Local JSON/CSV demo export; no direct identifiers in export schema. Aggregation alone does not guarantee anonymity |
+| 7. Privacy and applicable laws | Prototype data map documented; no legal compliance conclusion or review completed |
+| 8. Standards and best practices | Automated HTML/data checks and accessibility features; full WCAG evaluation and assistive-technology testing outstanding |
+| 9A–C. Do no harm | No real phone integration or public user-content service; privacy, coercion, false reassurance and reporting risks documented; safe reporting channel must be confirmed |
 
-Coders, designers, translators, researchers and older adults are all welcome. Start with an issue labelled
-`good first issue` — for example proofreading one language, adding a paraphrased scam pattern, or testing the
-prototype with a screen reader. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) (setup, translation guide,
-red lines) and the [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+Details: [DPG assessment](docs/DPG_ASSESSMENT.md), [privacy](PRIVACY.md), [security](SECURITY.md).
 
-## Licences
+## Documentation and structure
 
-| Part | Licence | Why |
+| Path | Purpose |
+|---|---|
+| `src/index.html` | Six-screen clickable prototype |
+| `index.html` | Local/Pages entry point |
+| `data/` | 24 illustrative scam patterns in 12 categories; JSON, CSV, data dictionary |
+| `tools/` | Dataset generation and validation |
+| `.github/` | CI, Dependabot version-update configuration, issue and PR templates |
+| `docs/CONCEPT_ANALYSIS.md` | Problem, users, SDG, value, SWOT, positioning |
+| `docs/TEAM_ROLES.md` | Verified contributions and proposed speaking order |
+| `docs/AI_DISCLOSURE.md` | Confirmed current assistance and prior disclosure requiring confirmation |
+| `SUBMISSION_CHECKLIST.md` | Ten requirements, evidence and remaining work |
+| `docs/Qalqan_Report_DRAFT.pdf` | Compact report base with verified team/GitHub evidence; add final screenshots before submission |
+| `docs/VERIFICATION.md` | Actual checks and their limits |
+| `docs/screenshots/` | Screenshots to capture before submission |
+
+The existing longer report and deck are historical draft materials at the repository root. The longer report renders to 34 pages and must be reduced to 3–20 pages for final submission. The compact PDF report base in docs/ uses neutral project headings. Existing figures/deck still need their old branding refreshed before reuse.
+
+## How to contribute
+
+Read [CONTRIBUTING](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Open an issue, create a branch or fork, make a useful change and open a pull request. Ask another member to review it. Real team members must use their own accounts; no invented authors, backdated work or empty commits.
+
+## License explanation
+
+| Material | License | Reason |
 |---|---|---|
-| Code (`src/`, `tools/`, `.github/`) | [MIT](LICENSE) | Widest reuse by banks, NGOs and public bodies |
-| Educational content (interface texts, script mirror, `docs/`) | [CC BY-SA 4.0](LICENSE-CONTENT.md) | Improved anti-fraud advice must stay open |
-| Data (`data/`, exported statistics) | [ODC-By 1.0](LICENSE-DATA.md) | Reuse by researchers and journalists with attribution |
+| Code in `src/`, `tools/`, `.github/`, root HTML and development configuration | [MIT](LICENSE) | Permissive reuse and modification |
+| Educational interface text and documentation | [CC BY-SA 4.0](LICENSE-CONTENT.md) | Attribution and sharing adaptations under the same license |
+| Taxonomy in `data/` and the embedded dataset | [ODC-By 1.0](LICENSE-DATA.md) | Open database reuse with attribution; does not override third-party rights |
 
-All three licences are on the list accepted by the Digital Public Goods Alliance.
+Source code and embedded educational text/data have separate scopes as above. The project is not affiliated with a bank, government body, university lab or NGO unless an actual agreement is documented.
 
-## Team and AI disclosure
+## Team roles and AI disclosure
 
-| Member | Role | Course components |
-|---|---|---|
-| Bekkaliyev Zharas | Project coordinator, SDG lead | 1, 2, 13 |
-| Bissembayev Dostyk | UX researcher, audience lead | 3, 6 |
-| Kadyr Sultan | UX/UI prototyper, behavioural lead | 7, 9 |
-| Kadyrova Nazerke | Human rights, ethics and accessibility lead | 4, 5, 8 |
-| Tuleyeva Aizhan | Data, AI, DPG Standard and critical analysis lead | 10, 11, 12, 14 |
+The five members and their repository-visible contributions are listed below. Commit/PR evidence establishes these file contributions; it does not establish exclusive authorship of every research or design idea.
 
-Tutor: M. G. Gerassimov. 
+| Member | GitHub | Verified repository contribution | Evidence |
+|---|---|---|---|
+| Kadyr Sultan | [K1Sula](https://github.com/K1Sula) | UI figures, diagrams and their integration | [PR #4](https://github.com/bissembayevd/Qalqan-60plus/pull/4) |
+| Bissembayev Dostyk | [bissembayevd](https://github.com/bissembayevd) | Initial prototype, dataset, scripts and repository integration | [Initial commit](https://github.com/bissembayevd/Qalqan-60plus/commit/88688ebb8df6cf9621419377ca33c6c9b7e3b6d7) |
+| Bekkaliev Zharas Olshasovich | [yozhorachill](https://github.com/yozhorachill) | README, initial report, pitch files and submission documents | [PR #1](https://github.com/bissembayevd/Qalqan-60plus/pull/1), [PR #2](https://github.com/bissembayevd/Qalqan-60plus/pull/2) |
+| Aizhan Tuleyeva | [tuleeva](https://github.com/tuleeva) | Licenses, governance, contribution guide, Code of Conduct and templates | [PR #5](https://github.com/bissembayevd/Qalqan-60plus/pull/5) |
+| Kadyrova Nazerke | [dnbinaz](https://github.com/dnbinaz) | Privacy and security documents | [PR #3](https://github.com/bissembayevd/Qalqan-60plus/pull/3) |
 
-**AI use (course Level C, AI-assisted).** The team used the generative AI assistant Claude (Anthropic) to draft
-text, generate and debug the prototype code and diagrams, and check formatting. The concept, the design twist and
-the response to the tutor’s critiques are the team’s own; every statistic was checked against its source; research
-data are collected by the team and are never generated. See Appendix C of the report.
+Presentation responsibilities are suggested in [TEAM_ROLES](docs/TEAM_ROLES.md). The repository contains genuine commits from all five members and merged branches/PRs. Formal submitted review records were not found in PRs #1–5; a peer review of this revision would add useful evidence.
+
+**AI disclosure:** the pre-existing repository states Claude assisted with drafting, prototype code/debugging, diagrams and slides. In this revision, OpenAI Codex assisted with the repository audit, neutral branding, documentation, prototype reset cleanup, CI/Dependabot repair and report/checklist preparation. The team should confirm the prior tool-use description. No research responses, test participants or GitHub collaboration history were fabricated. See [AI_DISCLOSURE](docs/AI_DISCLOSURE.md).
