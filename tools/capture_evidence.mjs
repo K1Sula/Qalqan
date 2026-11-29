@@ -1,11 +1,18 @@
-// Actual browser verification of the public demo; no local-file browser workaround.
-// Run only after the published GitHub Pages version is available.
+// Browser regression test in an ephemeral GitHub Actions environment.
+// Screenshots identify this as a test run, not a deployed protection service.
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
 
 const repo = 'https://github.com/K1Sula/Qalqan';
-const demo = 'https://k1sula.github.io/Qalqan/src/';
+const demo = 'http://127.0.0.1:8765/src/';
+const prototype = await readFile(new URL('../src/index.html', import.meta.url));
+const server = createServer((request, response) => {
+  if (new URL(request.url, demo).pathname !== '/src/' && new URL(request.url, demo).pathname !== '/src/index.html') { response.writeHead(404); response.end(); return; }
+  response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); response.end(prototype);
+});
+await new Promise(resolve => server.listen(8765, '127.0.0.1', resolve));
 const checks = [], screenshots = [], errors = [];
 await mkdir('evidence', { recursive: true });
 const browser = await chromium.launch({ headless: true });
@@ -26,7 +33,7 @@ async function capture(name, url, locator) {
 try {
   await page.goto(demo, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.locator('#pFill').waitFor();
-  check('Current neutral Qalqan version is published', !(await page.locator('body').innerText()).includes('60+'));
+  check('Current neutral Qalqan prototype renders', !(await page.locator('body').innerText()).includes('60+'));
   check('Prototype has no discipline label', !/Ethical Digital Design|Open Source/.test(await page.locator('body').innerText()));
   check('Consent defaults are off', await page.locator('#cAuto:checked,#cSms:checked,#cAi:checked').count() === 0);
   await page.click('#pFill'); await page.waitForFunction(() => !document.querySelector('#s2').hidden);
@@ -94,10 +101,10 @@ try {
 } catch (e) {
   errors.push(String(e)); process.exitCode = 1;
 } finally {
-  const result = { captured_at: new Date().toISOString(), tested_commit: process.env.GITHUB_SHA,
+  const result = { captured_at: new Date().toISOString(), tested_commit: process.env.GITHUB_SHA, environment: "Ephemeral GitHub Actions HTTP test server on runner loopback; not a public deployment",
     browser: await browser.version(), checks, screenshots, errors,
     limits: 'Browser prototype tests and public UI captures; no real call/SMS, AI model, participant study, full WCAG or legal-compliance audit.' };
   await writeFile('evidence/results.json', JSON.stringify(result, null, 2));
   console.log(JSON.stringify({ checks: checks.length, screenshots: screenshots.length, errors }, null, 2));
-  await browser.close();
+  await browser.close(); await new Promise(resolve => server.close(resolve));
 }
