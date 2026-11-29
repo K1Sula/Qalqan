@@ -19,3 +19,10 @@
 
 ## Limits
 No browser visual, real SMS/call, model inference, native permission, full WCAG, legal-compliance or measured impact audit is claimed. Browser launch/local-file navigation were unavailable in this environment. No survey/interview results were fabricated. The current PR Checks and resulting main run remain the authoritative remote CI evidence.
+
+## Repair PR result
+
+PR #7: https://github.com/bissembayevd/Qalqan-60plus/pull/7
+The HTML/data/translation job passed on code commit 22d77d3 in run 46256345384 (15 seconds). Subsequent documentation-only updates can trigger a fresh run; verify the latest PR Checks. The main branch remains unchanged until a team member merges the PR.
+
+GitHub still returned Other/NOASSERTION when the cleaned branch LICENSE was queried. MIT terms are visible in LICENSE; additional content/data licenses remain separate. The GitHub repository label is not the authoritative text or a guarantee of detection. Official guidance notes that multiple licenses can complicate automatic identification: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository
