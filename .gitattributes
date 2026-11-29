@@ -2,3 +2,4 @@
 *.png binary
 *.docx binary
 *.pptx binary
+docs/evidence/*.csv binary
