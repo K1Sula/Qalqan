@@ -58,7 +58,6 @@ try {
   const [csvDownload] = await Promise.all([page.waitForEvent('download'), page.click('#exCsv')]);
   await csvDownload.saveAs('evidence/demo-export.csv');
   check('CSV export downloads', csvDownload.suggestedFilename().endsWith('.csv'));
-  await page.fill('#pCode', 'transient-demo-input');
   await page.click('[data-run="bank"]'); await page.waitForTimeout(600); await page.click('#pReset');
   await page.waitForTimeout(5400);
   check('Reset cancels pending scenario', await page.locator('#s1').isVisible());
