@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Qalqan — памятка при подозрительном звонке</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #173448; background: #eaf0f2; font-family: Arial, sans-serif; }
+    .card { width: 148mm; min-height: 210mm; padding: 10mm; margin: 12mm auto; background: white; }
+    .brand { margin: 0 0 4mm; font-weight: bold; font-size: 14pt; color: #006973; }
+    h1, h2 { margin: 0 0 4mm; font-size: 22pt; line-height: 1.12; }
+    .intro { font-size: 12pt; line-height: 1.35; margin: 0 0 5mm; }
+    ol { padding-left: 7mm; margin: 0; }
+    li { padding-left: 2mm; margin-bottom: 4mm; font-size: 13pt; line-height: 1.3; }
+    .note { margin: 5mm 0 0; padding: 3mm; background: #e9f6ef; font-size: 12pt; line-height: 1.4; }
+    footer { margin-top: 5mm; font-size: 8pt; line-height: 1.4; overflow-wrap: anywhere; }
+    a { color: #006973; }
+    @page { size: A5 portrait; margin: 0; }
+    @media print { body { background: white; } .card { margin: 0; break-after: page; } .card:last-child { break-after: auto; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card" aria-labelledby="ru-title">
+      <p class="brand">Qalqan</p>
+      <h1 id="ru-title">Торопят по телефону?<br>Сделайте паузу.</h1>
+      <p class="intro">Вас торопят и просят молчать? Сначала проверьте просьбу.</p>
+      <ol>
+        <li><strong>Завершите разговор.</strong> Сначала проверьте информацию.</li>
+        <li><strong>Не называйте SMS-коды, PIN и пароли.</strong></li>
+        <li><strong>Не переводите деньги на «безопасный счёт»</strong> по просьбе собеседника.</li>
+        <li><strong>Сами позвоните в банк</strong> по номеру на карте или в официальном приложении. Затем при желании — доверенному человеку.</li>
+      </ol>
+      <p class="note">Можно сказать: «Я проверю информацию и перезвоню сам(а)».</p>
+      <footer>Образовательная памятка, не гарантия защиты. Qalqan contributors · CC BY-SA 4.0.<br>По рекомендациям Национального Банка Казахстана: <a href="https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/18679">nationalbank.kz · сообщение 18679</a>.</footer>
+    </section>
+    <section class="card" lang="kk" aria-labelledby="kk-title">
+      <p class="brand">Qalqan</p>
+      <h2 id="kk-title">Телефонмен асықтырып жатыр ма?<br>Кідіріс жасаңыз.</h2>
+      <p class="intro">Асықтыру және құпия сақтауды сұрау — тоқтап, өтінішті тексеруге себеп.</p>
+      <ol>
+        <li><strong>Қоңырауды аяқтаңыз.</strong> Ақпаратты тексеріп алыңыз.</li>
+        <li><strong>SMS-кодты, PIN-кодты және құпиясөзді айтпаңыз.</strong></li>
+        <li>Оның өтінішімен <strong>«қауіпсіз шотқа» ақша аудармаңыз.</strong></li>
+        <li><strong>Банкке өзіңіз қоңырау шалыңыз:</strong> нөмірді картадан не ресми қосымшадан алыңыз. Қаласаңыз, сенімді адамға хабарласыңыз.</li>
+      </ol>
+      <p class="note">«Ақпаратты тексеріп, өзім қайта қоңырау шаламын» деп айтуға болады.</p>
+      <footer>Оқу-ағарту жадынамасы, қорғаныс кепілдігі емес. Qalqan contributors · CC BY-SA 4.0.<br>Қазақстан Ұлттық Банкінің ұсыныстарына негізделген: <a href="https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/18679">nationalbank.kz · 18679 хабарлама</a>.</footer>
+    </section>
+  </main>
+</body>
+</html>
