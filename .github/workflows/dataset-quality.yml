@@ -1,0 +1,33 @@
+name: Dataset quality
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'tools/check_dataset_quality.py'
+      - 'tools/test_dataset_quality.py'
+      - '.github/workflows/dataset-quality.yml'
+  pull_request:
+    paths:
+      - 'data/**'
+      - 'tools/check_dataset_quality.py'
+      - 'tools/test_dataset_quality.py'
+      - '.github/workflows/dataset-quality.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  data-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Check current taxonomy and CSV
+        run: python tools/check_dataset_quality.py
+      - name: Verify that deliberately broken temporary data is rejected
+        run: python tools/test_dataset_quality.py
